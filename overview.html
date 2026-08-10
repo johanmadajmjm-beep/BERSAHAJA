@@ -738,6 +738,141 @@ var KESWA_FUNCTION_DECLARATIONS = [
     }
   },
 
+  /* ────────── PROFIL & RIWAYAT INDIVIDU (4 sheet) ────────── */
+  {
+    name: 'getODDPProfileFull',
+    description: 'Profil LENGKAP satu ODDP + riwayat perkembangan seluruh bulan (kronologis): status klinis, ' +
+      'keparahan, kekambuhan, skor fungsi (ADL/pengetahuan/sosial/produktivitas/komunikasi), BPJS, kunjungan faskes, ' +
+      'rekomendasi, tindakan non-farmakologi, pihak terlibat, pendamping, kader. ' +
+      'Gunakan untuk "bagaimana perkembangan [nama]", "riwayat pasien [nama]", "profil lengkap [nama]", ' +
+      '"status [nama] dari waktu ke waktu".',
+    parameters: {
+      type: 'object',
+      properties: { nama: { type: 'string', description: 'Nama ODDP (sebagian nama boleh).' } },
+      required: ['nama']
+    }
+  },
+  {
+    name: 'getCaregiverProfile',
+    description: 'Profil LENGKAP satu caregiver/pendamping + riwayat perkembangan kemampuan lintas bulan ' +
+      '(skor fisik, PPDPRK, PP, ADL, advokasi + keterangannya). Cari berdasarkan nama pendamping. ' +
+      'Gunakan untuk "perkembangan caregiver [nama]", "kemampuan pendamping [nama]", "riwayat caregiver [nama]".',
+    parameters: {
+      type: 'object',
+      properties: { nama: { type: 'string', description: 'Nama caregiver/pendamping (kolom nama_pendampingan; sebagian nama boleh).' } },
+      required: ['nama']
+    }
+  },
+  {
+    name: 'getKaderProfile',
+    description: 'Profil LENGKAP satu kader + seluruh riwayat kunjungan: ODDP yang dikunjungi, tanggal kunjungan, ' +
+      'hasil observasi, tantangan, rencana tindak lanjut (RTL). ' +
+      'Gunakan untuk "kader [nama] mengunjungi siapa saja", "aktivitas kader [nama]", "observasi kader [nama]", ' +
+      '"kinerja kader [nama]".',
+    parameters: {
+      type: 'object',
+      properties: { nama: { type: 'string', description: 'Nama kader (sebagian nama boleh).' } },
+      required: ['nama']
+    }
+  },
+  {
+    name: 'getNakesProfile',
+    description: 'Profil LENGKAP satu tenaga kesehatan (nakes) + seluruh riwayat kunjungan: ODDP yang ditangani, ' +
+      'jabatan, asal puskesmas, tanggal, jenis kunjungan, hasil observasi, tantangan, RTL. ' +
+      'Gunakan untuk "nakes [nama] menangani siapa", "aktivitas nakes [nama]", "kunjungan nakes [nama]".',
+    parameters: {
+      type: 'object',
+      properties: { nama: { type: 'string', description: 'Nama nakes (sebagian nama boleh).' } },
+      required: ['nama']
+    }
+  },
+
+  /* ────────── RELASI & KUNJUNGAN PER ODDP ────────── */
+  {
+    name: 'getODDPCareTeam',
+    description: 'Tim yang menangani satu ODDP: pendamping/caregiver, kader, dan nakes yang tercatat mendampingi/ ' +
+      'mengunjungi ODDP tersebut. Gunakan untuk "siapa saja yang menangani [nama ODDP]", "tim pendamping [nama]", ' +
+      '"kader dan nakes untuk [nama ODDP]".',
+    parameters: {
+      type: 'object',
+      properties: { nama: { type: 'string', description: 'Nama ODDP (sebagian nama boleh).' } },
+      required: ['nama']
+    }
+  },
+  {
+    name: 'getKunjunganByODDP',
+    description: 'Semua catatan kunjungan (dari kader DAN nakes) untuk satu ODDP tertentu, kronologis: tanggal, ' +
+      'oleh siapa, hasil observasi, tantangan, RTL. Gunakan untuk "riwayat kunjungan untuk [nama ODDP]", ' +
+      '"[nama ODDP] sudah dikunjungi siapa saja dan hasilnya".',
+    parameters: {
+      type: 'object',
+      properties: { nama: { type: 'string', description: 'Nama ODDP (sebagian nama boleh).' } },
+      required: ['nama']
+    }
+  },
+
+  /* ────────── PENCARIAN & DAFTAR ────────── */
+  {
+    name: 'searchCatatan',
+    description: 'Cari kata kunci di dalam catatan lapangan lintas sheet: observasi, tantangan, RTL, rekomendasi, ' +
+      'non-farmakologi. Gunakan untuk "adakah kasus yang menyebut [kata]", "cari catatan tentang [kata]", ' +
+      '"tantangan apa yang sering muncul terkait [kata]".',
+    parameters: {
+      type: 'object',
+      properties: {
+        kata: { type: 'string', description: 'Kata/frasa yang dicari dalam catatan.' },
+        sumber: { type: 'string', description: 'Batasi sumber: oddp|cg|kader|nakes. Kosongkan = semua.' }
+      },
+      required: ['kata']
+    }
+  },
+  {
+    name: 'getDaftarNama',
+    description: 'Daftar nama individu (ODDP, caregiver, kader, atau nakes) yang unik pada wilayah/periode tertentu. ' +
+      'Gunakan untuk "sebutkan nama-nama ODDP di [desa]", "daftar kader di [kecamatan]", "siapa saja caregiver di [wilayah]".',
+    parameters: {
+      type: 'object',
+      properties: {
+        jenis: { type: 'string', description: 'oddp|cg|kader|nakes. WAJIB.' },
+        kec:   { type: 'string', description: 'Filter kecamatan. Kosongkan = semua.' },
+        desa:  { type: 'string', description: 'Filter desa. Kosongkan = semua.' },
+        pk:    { type: 'string', description: 'Filter puskesmas. Kosongkan = semua.' },
+        bulan: { type: 'integer', description: 'Filter bulan. Kosongkan = semua.' },
+        tahun: { type: 'integer', description: 'Filter tahun. Kosongkan = semua.' }
+      },
+      required: ['jenis']
+    }
+  },
+
+  /* ────────── REKAP WILAYAH & TREN ────────── */
+  {
+    name: 'getWilayahDetail',
+    description: 'Rekap menyeluruh satu wilayah (desa atau kecamatan): jumlah ODDP unik, caregiver, kader, nakes, ' +
+      'komposisi gender, diagnosa terbanyak, tingkat keparahan, cakupan BPJS & faskes. ' +
+      'Gunakan untuk "rekap desa [nama]", "gambaran lengkap kecamatan [nama]", "profil wilayah [nama]".',
+    parameters: {
+      type: 'object',
+      properties: {
+        desa: { type: 'string', description: 'Nama desa. Isi salah satu antara desa/kec.' },
+        kec:  { type: 'string', description: 'Nama kecamatan. Isi salah satu antara desa/kec.' },
+        bulan: { type: 'integer', description: 'Filter bulan. Kosongkan = semua.' },
+        tahun: { type: 'integer', description: 'Filter tahun. Kosongkan = semua.' }
+      }
+    }
+  },
+  {
+    name: 'getTrenBulanan',
+    description: 'Tren jumlah dari waktu ke waktu (per bulan): jumlah ODDP unik, caregiver, laporan kader, laporan nakes. ' +
+      'Gunakan untuk "tren jumlah ODDP tiap bulan", "perkembangan cakupan dari waktu ke waktu", "grafik bulanan".',
+    parameters: {
+      type: 'object',
+      properties: {
+        jenis: { type: 'string', description: 'oddp|cg|kader|nakes. Kosongkan = oddp.' },
+        kec:   { type: 'string', description: 'Filter kecamatan. Kosongkan = semua.' }
+      }
+    }
+  },
+
   /* ────────── META ────────── */
   {
     name: 'getRingkasanKeswa',
@@ -829,23 +964,8 @@ var KESWA_EXECUTORS = {
   },
 
   getODDPProfile: function(p) {
-    var matches = window.RAWKESWA.oddp.filter(function(r) { return kMatchStr(r.nama, p.nama); });
-    if (!matches.length) return { ditemukan: false, nama_query: p.nama };
-    return {
-      ditemukan: true,
-      nama_query: p.nama,
-      jumlah_ditemukan: matches.length,
-      profil: matches.slice(0, 5).map(function(r) {
-        return {
-          nama: r.nama, jk: kNormJK(r.jk), umur: kNum(r.umur),
-          kab: r.kab, kec: r.kec, desa: r.desa, pk: r.pk,
-          diagnosa: kNormDiag(r.diagnosa), keparahan: kNormKeparahan(r.keparahan),
-          status: r.status, bpjs: kYN(r.bpjs), pendamping: r.pendamping, kader: r.kader,
-          kekambuhan: r.kekambuhan, status_kepulihan: r.status_kepulihan,
-          kunjungan_faskes: kYN(r.kunjungan_faskes), bulan: kNormBulan(r.bulan)
-        };
-      })
-    };
+    // Diarahkan ke versi lengkap (tanpa potong 5 baris, kronologis).
+    return KESWA_EXECUTORS.getODDPProfileFull(p);
   },
 
   getODDPScoreAvg: function(p) {
@@ -983,6 +1103,222 @@ var KESWA_EXECUTORS = {
     };
   },
 
+  /* ══════════ PROFIL & RIWAYAT INDIVIDU ══════════ */
+  getODDPProfileFull: function(p) {
+    var rows = window.RAWKESWA.oddp.filter(function(r) { return kMatchStr(r.nama, p.nama); });
+    if (!rows.length) return { ditemukan: false, nama_query: p.nama, pesan: 'Tidak ada ODDP dengan nama itu.' };
+    rows = rows.slice().sort(function(a, b) { return String(kNormBulan(a.bulan)) < String(kNormBulan(b.bulan)) ? -1 : 1; });
+    var last = rows[rows.length - 1];
+    return {
+      ditemukan: true,
+      nama: last.nama,
+      identitas: {
+        jk: kNormJK(last.jk), umur: kNum(last.umur), pekerjaan: last.pekerjaan || '-',
+        kab: last.kab, kec: last.kec, desa: last.desa, pk: last.pk,
+        bpjs: kYN(last.bpjs), pendamping: last.pendamping || '-', kader: last.kader || '-'
+      },
+      kondisi_terkini: {
+        bulan: kNormBulan(last.bulan), diagnosa: kNormDiag(last.diagnosa),
+        keparahan: kNormKeparahan(last.keparahan), status: last.status || '-',
+        kekambuhan: last.kekambuhan || '-', status_kepulihan: last.status_kepulihan || '-',
+        kunjungan_faskes: kYN(last.kunjungan_faskes)
+      },
+      jumlah_laporan: rows.length,
+      riwayat: rows.map(function(r) {
+        return {
+          bulan: kNormBulan(r.bulan), status: r.status || '-', keparahan: kNormKeparahan(r.keparahan),
+          kekambuhan: r.kekambuhan || '-', status_kepulihan: r.status_kepulihan || '-',
+          skor: { adl: kNum(r.adl), pengetahuan: kNum(r.peng), sosial: kNum(r.sosial), produktivitas: kNum(r.prod), komunikasi: kNum(r.kom) },
+          kunjungan_faskes: kYN(r.kunjungan_faskes),
+          rekomendasi: r.rekomendasi || '', non_farmakologi: r.non_farmakologi || '',
+          pihak_terlibat: r.pihak_terlibat || '', catatan: r.catatan || '', kader: r.kader || ''
+        };
+      })
+    };
+  },
+
+  getCaregiverProfile: function(p) {
+    var rows = window.RAWKESWA.cg.filter(function(r) { return kMatchStr(r.nama_pendampingan, p.nama); });
+    if (!rows.length) return { ditemukan: false, nama_query: p.nama, pesan: 'Tidak ada caregiver dengan nama itu.' };
+    rows = rows.slice().sort(function(a, b) { return String(kNormBulan(a.bulan)) < String(kNormBulan(b.bulan)) ? -1 : 1; });
+    var last = rows[rows.length - 1];
+    return {
+      ditemukan: true,
+      nama_pendampingan: last.nama_pendampingan,
+      identitas: { jk: kNormJK(last.jk), umur: kNum(last.umur), profesi: last.profesi || '-', kab: last.kab, kec: last.kec, desa: last.desa, pk: last.pk, merawat_oddp: last.nama || '-' },
+      jumlah_laporan: rows.length,
+      riwayat: rows.map(function(r) {
+        return {
+          bulan: kNormBulan(r.bulan),
+          skor: { fisik: kNum(r.fisik), ppdprk: kNum(r.ppdprk), pp: kNum(r.pp), adl: kNum(r.adl), advokasi: kNum(r.advokasi) },
+          ket_fisik: r.ket_fisik || '', ket_ppdprk: r.ket_ppdprk || '', ket_pp: r.ket_pp || '',
+          ket_adl: r.ket_adl || '', ket_advokasi: r.ket_advokasi || '', catatan: r.catatan || ''
+        };
+      })
+    };
+  },
+
+  getKaderProfile: function(p) {
+    var rows = window.RAWKESWA.kader.filter(function(r) { return kMatchStr(r.nama_kader, p.nama); });
+    if (!rows.length) return { ditemukan: false, nama_query: p.nama, pesan: 'Tidak ada kader dengan nama itu.' };
+    rows = rows.slice().sort(function(a, b) { return String(kNormBulan(a.bulan)) < String(kNormBulan(b.bulan)) ? -1 : 1; });
+    var last = rows[rows.length - 1];
+    var oddpSet = {};
+    rows.forEach(function(r) { if (r.nama_oddp) oddpSet[kNormTxt(r.nama_oddp)] = r.nama_oddp; });
+    return {
+      ditemukan: true,
+      nama_kader: last.nama_kader,
+      identitas: { jk: kNormJK(last.jk), umur: kNum(last.umur), kontak: last.kontak || '-', kab: last.kab, kec: last.kec, desa: last.desa, pk: last.pk },
+      jumlah_laporan_kunjungan: rows.length,
+      jumlah_oddp_didampingi: Object.keys(oddpSet).length,
+      daftar_oddp: Object.keys(oddpSet).map(function(k) { return oddpSet[k]; }),
+      riwayat_kunjungan: rows.map(function(r) {
+        return {
+          bulan: kNormBulan(r.bulan), oddp: r.nama_oddp || '-',
+          tgl_kunjungan1: r.tgl_kunjungan1 || '', tgl_kunjungan2: r.tgl_kunjungan2 || '',
+          hasil_observasi: r.hasil_observasi || '', tantangan: r.tantangan || '', rtl: r.rtl || '', catatan: r.catatan || ''
+        };
+      })
+    };
+  },
+
+  getNakesProfile: function(p) {
+    var rows = window.RAWKESWA.nakes.filter(function(r) { return kMatchStr(r.nama_nakes, p.nama); });
+    if (!rows.length) return { ditemukan: false, nama_query: p.nama, pesan: 'Tidak ada nakes dengan nama itu.' };
+    rows = rows.slice().sort(function(a, b) { return String(kNormBulan(a.bulan)) < String(kNormBulan(b.bulan)) ? -1 : 1; });
+    var last = rows[rows.length - 1];
+    var oddpSet = {};
+    rows.forEach(function(r) { if (r.nama_oddp) oddpSet[kNormTxt(r.nama_oddp)] = r.nama_oddp; });
+    return {
+      ditemukan: true,
+      nama_nakes: last.nama_nakes,
+      identitas: { jk: kNormJK(last.jk), umur: kNum(last.umur), jabatan: last.jabatan || '-', kontak: last.kontak || '-', asal_pk: last.asal_pk || '-', kab: last.kab, kec: last.kec, desa: last.desa },
+      jumlah_laporan: rows.length,
+      jumlah_oddp_ditangani: Object.keys(oddpSet).length,
+      daftar_oddp: Object.keys(oddpSet).map(function(k) { return oddpSet[k]; }),
+      riwayat_kunjungan: rows.map(function(r) {
+        return {
+          bulan: kNormBulan(r.bulan), oddp: r.nama_oddp || '-', tgl_kunjungan: r.tgl_kunjungan || '',
+          jenis_kunjungan: r.kunjungan || '', hasil_observasi: r.hasil_observasi || '', tantangan: r.tantangan || '', rtl: r.rtl || '', catatan: r.catatan || ''
+        };
+      })
+    };
+  },
+
+  /* ══════════ RELASI & KUNJUNGAN PER ODDP ══════════ */
+  getODDPCareTeam: function(p) {
+    var q = p.nama;
+    var oddpRows = window.RAWKESWA.oddp.filter(function(r) { return kMatchStr(r.nama, q); });
+    var pendampingSet = {}, kaderSet = {};
+    oddpRows.forEach(function(r) { if (r.pendamping) pendampingSet[kNormTxt(r.pendamping)] = r.pendamping; if (r.kader) kaderSet[kNormTxt(r.kader)] = r.kader; });
+    // caregiver yang tercatat merawat ODDP ini (CG_Data.nama = nama ODDP yang dirawat)
+    var cgRows = window.RAWKESWA.cg.filter(function(r) { return kMatchStr(r.nama, q); });
+    var cgSet = {};
+    cgRows.forEach(function(r) { if (r.nama_pendampingan) cgSet[kNormTxt(r.nama_pendampingan)] = r.nama_pendampingan; });
+    // kader & nakes yang mengunjungi ODDP ini (via nama_oddp)
+    var kaderVisit = {}, nakesVisit = {};
+    window.RAWKESWA.kader.forEach(function(r) { if (kMatchStr(r.nama_oddp, q) && r.nama_kader) kaderVisit[kNormTxt(r.nama_kader)] = r.nama_kader; });
+    window.RAWKESWA.nakes.forEach(function(r) { if (kMatchStr(r.nama_oddp, q) && r.nama_nakes) nakesVisit[kNormTxt(r.nama_nakes)] = r.nama_nakes; });
+    var found = oddpRows.length || cgRows.length || Object.keys(kaderVisit).length || Object.keys(nakesVisit).length;
+    if (!found) return { ditemukan: false, nama_query: q };
+    function vals(o) { return Object.keys(o).map(function(k) { return o[k]; }); }
+    return {
+      ditemukan: true, nama_oddp: q,
+      caregiver: vals(cgSet),
+      pendamping_tercatat: vals(pendampingSet),
+      kader: vals(Object.assign({}, kaderSet, kaderVisit)),
+      nakes: vals(nakesVisit)
+    };
+  },
+
+  getKunjunganByODDP: function(p) {
+    var q = p.nama; var visits = [];
+    window.RAWKESWA.kader.forEach(function(r) {
+      if (kMatchStr(r.nama_oddp, q)) visits.push({ sumber: 'Kader', oleh: r.nama_kader, bulan: kNormBulan(r.bulan), tgl: r.tgl_kunjungan1 || r.tgl_kunjungan2 || '', hasil_observasi: r.hasil_observasi || '', tantangan: r.tantangan || '', rtl: r.rtl || '' });
+    });
+    window.RAWKESWA.nakes.forEach(function(r) {
+      if (kMatchStr(r.nama_oddp, q)) visits.push({ sumber: 'Nakes', oleh: r.nama_nakes, bulan: kNormBulan(r.bulan), tgl: r.tgl_kunjungan || '', jenis: r.kunjungan || '', hasil_observasi: r.hasil_observasi || '', tantangan: r.tantangan || '', rtl: r.rtl || '' });
+    });
+    if (!visits.length) return { ditemukan: false, nama_query: q, pesan: 'Belum ada catatan kunjungan kader/nakes untuk ODDP ini.' };
+    visits.sort(function(a, b) { return String(a.bulan) < String(b.bulan) ? -1 : 1; });
+    return { ditemukan: true, nama_oddp: q, jumlah_kunjungan: visits.length, kunjungan: visits };
+  },
+
+  /* ══════════ PENCARIAN & DAFTAR ══════════ */
+  searchCatatan: function(p) {
+    var kata = kNormTxt(p.kata); if (!kata) return { error: 'Kata kunci kosong.' };
+    var src = (p.sumber || '').toLowerCase();
+    var hits = [];
+    function scan(arr, jenis, nameField, fields) {
+      arr.forEach(function(r) {
+        var txt = fields.map(function(f) { return r[f] || ''; }).join(' ');
+        if (kNormTxt(txt).indexOf(kata) >= 0) {
+          hits.push({ jenis: jenis, nama: r[nameField] || '-', bulan: kNormBulan(r.bulan), kec: r.kec || '', desa: r.desa || '',
+            kutipan: fields.map(function(f) { return r[f]; }).filter(Boolean).join(' | ').substring(0, 200) });
+        }
+      });
+    }
+    if (!src || src === 'oddp')  scan(window.RAWKESWA.oddp,  'ODDP',  'nama',        ['rekomendasi', 'non_farmakologi', 'catatan', 'pihak_terlibat']);
+    if (!src || src === 'cg')    scan(window.RAWKESWA.cg,    'Caregiver', 'nama_pendampingan', ['ket_fisik', 'ket_ppdprk', 'ket_pp', 'ket_adl', 'ket_advokasi', 'catatan']);
+    if (!src || src === 'kader') scan(window.RAWKESWA.kader, 'Kader', 'nama_kader',  ['hasil_observasi', 'tantangan', 'rtl', 'catatan']);
+    if (!src || src === 'nakes') scan(window.RAWKESWA.nakes, 'Nakes', 'nama_nakes',  ['hasil_observasi', 'tantangan', 'rtl', 'catatan']);
+    return { kata: p.kata, jumlah_temuan: hits.length, temuan: hits.slice(0, 40) };
+  },
+
+  getDaftarNama: function(p) {
+    var jenis = (p.jenis || '').toLowerCase();
+    var map = { oddp: ['oddp', 'nama', 'pk'], cg: ['cg', 'nama_pendampingan', 'pk'], kader: ['kader', 'nama_kader', 'pk'], nakes: ['nakes', 'nama_nakes', 'asal_pk'] };
+    var cfg = map[jenis]; if (!cfg) return { error: 'jenis harus oddp|cg|kader|nakes.' };
+    var rows = window.RAWKESWA[cfg[0]].filter(function(r) {
+      return kMatchStr(r.kec, p.kec) && kMatchStr(r.desa, p.desa) && kMatchStr(r[cfg[2]], p.pk) && kMatchBulan(r.bulan, p.bulan, p.tahun);
+    });
+    var uniqMap = {};
+    rows.forEach(function(r) { var k = kCompKey(r, cfg[1], cfg[2]); if (k) uniqMap[k] = r; });
+    var list = Object.keys(uniqMap).map(function(k) { var r = uniqMap[k]; return { nama: r[cfg[1]], desa: r.desa, pk: r[cfg[2]] }; })
+      .sort(function(a, b) { return String(a.nama).localeCompare(String(b.nama)); });
+    return { jenis: jenis, jumlah: list.length, daftar: list };
+  },
+
+  /* ══════════ REKAP WILAYAH & TREN ══════════ */
+  getWilayahDetail: function(p) {
+    var wilField = p.desa ? 'desa' : 'kec';
+    var wilVal = p.desa || p.kec;
+    if (!wilVal) return { error: 'Isi desa atau kec.' };
+    function fil(arr) { return arr.filter(function(r) { return kMatchStr(r[wilField], wilVal) && kMatchBulan(r.bulan, p.bulan, p.tahun); }); }
+    var oddp = kDedupeLatest(fil(window.RAWKESWA.oddp), 'nama', 'pk');
+    var cg = kUniqCount(fil(window.RAWKESWA.cg), function(r) { return kCompKey(r, 'nama_pendampingan', 'pk'); });
+    var kader = kUniqCount(fil(window.RAWKESWA.kader), function(r) { return kCompKey(r, 'nama_kader', 'pk'); });
+    var nakes = kUniqCount(fil(window.RAWKESWA.nakes), function(r) { return kCompKey(r, 'nama_nakes', 'asal_pk'); });
+    var diagTop = kSortDesc(kGroupCount(oddp, function(r) { return kNormDiag(r.diagnosa) || 'Tidak Diisi'; }), 3);
+    var bpjsYa = oddp.filter(function(r) { return kYN(r.bpjs) === 'Ya'; }).length;
+    return {
+      wilayah: wilVal, tipe: wilField === 'desa' ? 'Desa' : 'Kecamatan',
+      jumlah_oddp: oddp.length,
+      oddp_laki: oddp.filter(function(r) { return kNormJK(r.jk) === 'L'; }).length,
+      oddp_perempuan: oddp.filter(function(r) { return kNormJK(r.jk) === 'P'; }).length,
+      jumlah_caregiver: cg, jumlah_kader: kader, jumlah_nakes: nakes,
+      keparahan: { ringan: oddp.filter(function(r){return kNormKeparahan(r.keparahan)==='Ringan';}).length, sedang: oddp.filter(function(r){return kNormKeparahan(r.keparahan)==='Sedang';}).length, berat: oddp.filter(function(r){return kNormKeparahan(r.keparahan)==='Berat';}).length },
+      diagnosa_terbanyak: diagTop.map(function(e) { return { diagnosa: e[0], jumlah: e[1] }; }),
+      cakupan_bpjs: oddp.length > 0 ? (bpjsYa / oddp.length * 100).toFixed(1) + '%' : 'N/A'
+    };
+  },
+
+  getTrenBulanan: function(p) {
+    var jenis = (p.jenis || 'oddp').toLowerCase();
+    var cfg = { oddp: ['oddp', 'nama', 'pk'], cg: ['cg', 'nama_pendampingan', 'pk'], kader: ['kader', 'nama_kader', 'pk'], nakes: ['nakes', 'nama_nakes', 'asal_pk'] }[jenis];
+    if (!cfg) return { error: 'jenis harus oddp|cg|kader|nakes.' };
+    var rows = window.RAWKESWA[cfg[0]].filter(function(r) { return kMatchStr(r.kec, p.kec); });
+    var byBulan = {};
+    rows.forEach(function(r) { var b = kNormBulan(r.bulan); if (!b) return; if (!byBulan[b]) byBulan[b] = []; byBulan[b].push(r); });
+    var bulanKeys = Object.keys(byBulan).sort();
+    var data = bulanKeys.map(function(b) {
+      var uniq = kUniqCount(byBulan[b], function(r) { return kCompKey(r, cfg[1], cfg[2]); });
+      return { bulan: b, jumlah_unik: uniq, jumlah_laporan: byBulan[b].length };
+    });
+    return { jenis: jenis, jumlah_bulan: data.length, tren: data };
+  },
+
+  /* ────────── META ────────── */
   getRingkasanKeswa: function(p) {
     var oddp = kDedupeLatest(window.RAWKESWA.oddp.filter(function(r) { return kMatchBulan(r.bulan, p.bulan, p.tahun); }), 'nama', 'pk');
     var cg = kDedupeLatest(window.RAWKESWA.cg.filter(function(r) { return kMatchBulan(r.bulan, p.bulan, p.tahun); }), 'nama_pendampingan', 'pk');
@@ -1030,6 +1366,10 @@ var KESWA_SYSTEM_PROMPT = [
   '4. Bahasa Indonesia yang ramah, jelas, profesional, dan berempati (ini konteks kesehatan jiwa).',
   '5. Ringkas. Pakai poin bila banyak item.',
   '6. Untuk pertanyaan umum/konseptual (bukan data), jawab langsung tanpa function.',
+  '7. Jika user menyebut NAMA individu (ODDP/caregiver/kader/nakes) dan menanyakan riwayat/perkembangan/',
+  '   profil/aktivitas — panggil function profil terkait (getODDPProfileFull, getCaregiverProfile,',
+  '   getKaderProfile, getNakesProfile). Untuk "siapa menangani X" pakai getODDPCareTeam; untuk riwayat',
+  '   kunjungan sebuah ODDP pakai getKunjunganByODDP. Sajikan riwayat secara kronologis.',
   '',
   'Konteks domain:',
   '- ODDP = Orang Dengan Disabilitas Psikososial (pasien/penerima manfaat utama)',
@@ -1211,7 +1551,12 @@ function initKeswaAssistant() {
       getKekambuhanStats: 'Menganalisis kekambuhan…', getBPJSCoverage: 'Menghitung cakupan BPJS…',
       getFaskesVisit: 'Menganalisis kunjungan faskes…', getCaregiverStats: 'Merangkum data caregiver…',
       getKaderActivity: 'Menganalisis aktivitas kader…', getKaderPerformance: 'Merangking kinerja kader…',
-      getNakesActivity: 'Menganalisis aktivitas nakes…', getRingkasanKeswa: 'Menyusun ringkasan…'
+      getNakesActivity: 'Menganalisis aktivitas nakes…', getRingkasanKeswa: 'Menyusun ringkasan…',
+      getODDPProfileFull: 'Menyusun riwayat lengkap ODDP…', getCaregiverProfile: 'Menyusun profil caregiver…',
+      getKaderProfile: 'Menyusun profil kader…', getNakesProfile: 'Menyusun profil nakes…',
+      getODDPCareTeam: 'Mencari tim pendamping…', getKunjunganByODDP: 'Mengumpulkan riwayat kunjungan…',
+      searchCatatan: 'Mencari dalam catatan lapangan…', getDaftarNama: 'Menyusun daftar nama…',
+      getWilayahDetail: 'Merekap data wilayah…', getTrenBulanan: 'Menghitung tren bulanan…'
     }[name] || 'Mengambil data…';
     d.innerHTML = '<div class="kw-dot"></div>' + label;
     msgArea.appendChild(d); scroll();
