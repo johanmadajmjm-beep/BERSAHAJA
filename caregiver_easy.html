@@ -396,7 +396,7 @@ function renderGender(data){
 }
 
 function buildNarasi(data,ketField,scoreField,countElemId){
-  const m={};[...data].sort((a,b)=>String(a._bulan)<String(b._bulan)?-1:1).forEach(r=>{if(r._nama)m[r._nama.trim()]=r;});
+  const m={};[...data].sort((a,b)=>String(a._bulan)<String(b._bulan)?-1:1).forEach(r=>{if(r._nama&&String(r._nama).trim()!=='')m[_ck(r)]=r;});
   const uniq=Object.values(m),n=uniq.length;
   if(countElemId)document.getElementById(countElemId).textContent=n;
   if(!n)return'<em style="color:var(--text3)">Tidak ada data pada filter ini.</em>';
