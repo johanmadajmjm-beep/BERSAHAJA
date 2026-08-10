@@ -8,7 +8,24 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 <style>
-.ov-wrap{max-width:1320px;margin:0 auto;padding:20px;padding-top:calc(var(--nav-h,64px) + 20px)}
+.ov-wrap{max-width:1600px;margin:0 auto;padding:20px;padding-top:calc(var(--nav-h,64px) + 20px)}
+.ov-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+.ov-main{min-width:0}
+.ov-side{position:sticky;top:calc(var(--nav-h,64px) + 20px);display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - var(--nav-h,64px) - 40px);overflow-y:auto;padding-right:2px}
+.ov-side::-webkit-scrollbar{width:6px}.ov-side::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+.nrt{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:15px 16px}
+.nrt-h{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;margin-bottom:9px;letter-spacing:.01em}
+.nrt-h .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.nrt p{font-size:11.8px;line-height:1.7;color:var(--text2);margin:0 0 7px}
+.nrt p:last-child{margin-bottom:0}
+.nrt b{color:var(--text);font-weight:700}
+.nrt .hl{font-weight:800}
+.nrt ul{margin:4px 0 0;padding-left:16px}
+.nrt li{font-size:11.5px;line-height:1.65;color:var(--text2);margin-bottom:2px}
+.ins{margin-top:11px;padding-top:10px;border-top:1px dashed var(--border);font-size:11px;line-height:1.6;color:var(--text2);display:flex;gap:6px;align-items:flex-start}
+.ins .ic{flex:none;font-size:12px;line-height:1.35}
+.ins b{color:var(--text);font-weight:700}
+@media(max-width:1100px){.ov-layout{grid-template-columns:1fr}.ov-side{position:static;max-height:none;overflow:visible}}
 .filterbar{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:18px;display:flex;gap:16px;flex-wrap:wrap;align-items:end}
 .fg{display:flex;flex-direction:column;gap:5px}
 .fg label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
@@ -59,27 +76,32 @@
   </div>
   <div class="kpi5" id="kpi5b" style="display:none"></div>
 
-  <div id="charts" style="display:none">
+  <div class="ov-layout" id="ovLayout" style="display:none">
+  <div class="ov-main">
+  <div id="charts">
     <div class="grid3">
-      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M4 22V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18Z"/><path d="M12 6v4"/><path d="M14 8h-4"/></svg>Cakupan BPJS (ODDP)</h3><div class="cbox"><canvas id="cBpjs"></canvas></div></div>
-      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>Status Klinis ODDP</h3><div class="cbox"><canvas id="cStatus"></canvas></div></div>
-      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h20"/><path d="M13 4.6a2 2 0 0 0-2.5-1.9l-4 1A2 2 0 0 0 5 5.6V20h8Z"/></svg>Akses ke Faskes</h3><div class="cbox"><canvas id="cFaskes"></canvas></div></div>
+      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M4 22V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18Z"/><path d="M12 6v4"/><path d="M14 8h-4"/></svg>Cakupan BPJS (ODDP)</h3><div class="cbox"><canvas id="cBpjs"></canvas></div><div class="ins" id="ins_bpjs"></div></div>
+      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>Status Klinis ODDP</h3><div class="cbox"><canvas id="cStatus"></canvas></div><div class="ins" id="ins_status"></div></div>
+      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h20"/><path d="M13 4.6a2 2 0 0 0-2.5-1.9l-4 1A2 2 0 0 0 5 5.6V20h8Z"/></svg>Akses ke Faskes</h3><div class="cbox"><canvas id="cFaskes"></canvas></div><div class="ins" id="ins_faskes"></div></div>
     </div>
     <div class="grid2">
-      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 12 0V4a2 2 0 0 0-2-2h-1"/><circle cx="20" cy="10" r="2"/></svg>Distribusi Diagnosa</h3><div class="cbox tall"><canvas id="cDiag"></canvas></div></div>
-      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Tingkat Keparahan</h3><div class="cbox tall"><canvas id="cKeparahan"></canvas></div></div>
+      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 12 0V4a2 2 0 0 0-2-2h-1"/><circle cx="20" cy="10" r="2"/></svg>Distribusi Diagnosa</h3><div class="cbox tall"><canvas id="cDiag"></canvas></div><div class="ins" id="ins_diag"></div></div>
+      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Tingkat Keparahan</h3><div class="cbox tall"><canvas id="cKeparahan"></canvas></div><div class="ins" id="ins_keparahan"></div></div>
     </div>
     <div class="grid2">
-      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Distribusi Umur ODDP</h3><div class="cbox"><canvas id="cUmur"></canvas></div></div>
-      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="10" r="5"/><path d="M12 15v7"/><path d="M9 19h6"/></svg>Jenis Kelamin per Program</h3><div class="cbox"><canvas id="cJK"></canvas></div></div>
+      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Distribusi Umur ODDP</h3><div class="cbox"><canvas id="cUmur"></canvas></div><div class="ins" id="ins_umur"></div></div>
+      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="10" r="5"/><path d="M12 15v7"/><path d="M9 19h6"/></svg>Jenis Kelamin per Program</h3><div class="cbox"><canvas id="cJK"></canvas></div><div class="ins" id="ins_jk"></div></div>
     </div>
-    <div class="cc" style="margin-bottom:14px"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sebaran ODDP per Kecamatan</h3><div class="cbox tall"><canvas id="cKec"></canvas></div></div>
+    <div class="cc" style="margin-bottom:14px"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sebaran ODDP per Kecamatan</h3><div class="cbox tall"><canvas id="cKec"></canvas></div><div class="ins" id="ins_kec"></div></div>
 
     <div class="grid2">
-      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sebaran ODDP per Kabupaten</h3><div class="cbox"><canvas id="cKab"></canvas></div></div>
-      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M12 6v4"/><path d="M14 8h-4"/><path d="M4 22V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18Z"/><path d="M10 22v-3a2 2 0 1 1 4 0v3"/></svg>Sebaran ODDP per Puskesmas</h3><div class="cbox"><canvas id="cPK"></canvas></div></div>
+      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sebaran ODDP per Kabupaten</h3><div class="cbox"><canvas id="cKab"></canvas></div><div class="ins" id="ins_kab"></div></div>
+      <div class="cc"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M12 6v4"/><path d="M14 8h-4"/><path d="M4 22V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18Z"/><path d="M10 22v-3a2 2 0 1 1 4 0v3"/></svg>Sebaran ODDP per Puskesmas</h3><div class="cbox"><canvas id="cPK"></canvas></div><div class="ins" id="ins_pk"></div></div>
     </div>
-    <div class="cc" style="margin-bottom:14px"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Sebaran ODDP per Desa (Top 15)</h3><div class="cbox tall"><canvas id="cDesa"></canvas></div></div>
+    <div class="cc" style="margin-bottom:14px"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Sebaran ODDP per Desa (Top 15)</h3><div class="cbox tall"><canvas id="cDesa"></canvas></div><div class="ins" id="ins_desa"></div></div>
+  </div>
+  </div>
+  <div class="ov-side" id="ovSide"></div>
   </div>
 </div>
 
@@ -234,6 +256,113 @@ function render(){
   var byKec={};oU.forEach(r=>{if(r.kec)byKec[r.kec]=(byKec[r.kec]||0)+1;});
   var kk=Object.keys(byKec).sort((a,b)=>byKec[b]-byKec[a]);
   barH('cKec',kk,kk.map(k=>byKec[k]),'#10b981');
+
+  // Tampilkan layout dua kolom (grafik kiri + naratif kanan)
+  var ovl=document.getElementById('ovLayout'); if(ovl) ovl.style.display='grid';
+
+  // Insight per grafik + kartu naratif — semua dari data nyata (oU/cg/kd/nk)
+  try{
+    var CTX={oU:oU,cg:cg,kd:kd,nk:nk,cgU:cgU,nKader:nKader,nNakes:nNakes,
+             gKab:gKab,gPK:gPK,gDesa:gDesa,byKec:byKec,diagC:diagC,umur:gc,umurGroups:groups};
+    buildInsights(CTX);
+    buildNaratif(CTX);
+  }catch(e){ console.warn('insight/naratif skip:',e); }
+}
+
+/* ══ Helper insight & naratif (tidak menyentuh logika chart) ══ */
+function ovPct(n,d){return d>0?Math.round(n/d*100):0;}
+function ovSet(id,icon,html){var el=document.getElementById(id);if(el)el.innerHTML='<span class="ic">'+icon+'</span><span>'+html+'</span>';}
+function ovTop(map){var k=Object.keys(map);if(!k.length)return null;k.sort((a,b)=>map[b]-map[a]);return{name:k[0],val:map[k[0]]};}
+
+function buildInsights(C){
+  var oU=C.oU, tot=oU.length;
+  // BPJS
+  var bY=oU.filter(r=>r.bpjs==='Ya').length, bT=oU.filter(r=>r.bpjs==='Tidak').length, bBase=bY+bT;
+  ovSet('ins_bpjs','🩺', bBase? '<b>'+ovPct(bY,bBase)+'%</b> ODDP memiliki BPJS ('+bY+' dari '+bBase+'). '+(bT>0?'<b>'+bT+'</b> belum terlindungi jaminan kesehatan.':'Cakupan menyeluruh.') : 'Data BPJS belum terisi.');
+  // Status
+  var sStabil=oU.filter(r=>r.status==='Stabil').length, sBelum=oU.filter(r=>r.status==='Belum Stabil').length, sAmuk=oU.filter(r=>r.status==='Amuk').length, sBase=sStabil+sBelum+sAmuk;
+  ovSet('ins_status','📈', sBase? '<b>'+ovPct(sStabil,sBase)+'%</b> dalam kondisi stabil'+(sBelum+sAmuk>0?', <b>'+(sBelum+sAmuk)+'</b> masih perlu perhatian intensif.':'.') : 'Status klinis belum terisi.');
+  // Faskes
+  var fY=oU.filter(r=>r.faskes==='Ya').length, fBase=oU.filter(r=>r.faskes==='Ya'||r.faskes==='Tidak').length;
+  ovSet('ins_faskes','🏥', fBase? '<b>'+ovPct(fY,fBase)+'%</b> rutin mengakses fasilitas kesehatan ('+fY+' dari '+fBase+').' : 'Data kunjungan faskes belum terisi.');
+  // Diagnosa
+  var dm={};oU.forEach(r=>{if(r.diag)dm[r.diag]=(dm[r.diag]||0)+1;});var dTop=ovTop(dm);
+  ovSet('ins_diag','🧠', dTop? 'Diagnosa terbanyak <b>'+dTop.name+'</b> ('+dTop.val+' orang, '+ovPct(dTop.val,tot)+'%) dari '+Object.keys(dm).length+' jenis diagnosa.' : 'Data diagnosa belum terisi.');
+  // Keparahan
+  var kR=oU.filter(r=>r.keparahan==='Ringan').length,kS=oU.filter(r=>r.keparahan==='Sedang').length,kB=oU.filter(r=>r.keparahan==='Berat').length,kBase=kR+kS+kB;
+  ovSet('ins_keparahan','⚠️', kBase? '<b>'+ovPct(kB,kBase)+'%</b> kategori berat, <b>'+ovPct(kS,kBase)+'%</b> sedang, <b>'+ovPct(kR,kBase)+'%</b> ringan.' : 'Tingkat keparahan belum terisi.');
+  // Umur
+  var g=C.umur,gr=C.umurGroups,uSum=g.reduce((a,b)=>a+b,0);
+  if(uSum){var mi=g.indexOf(Math.max.apply(null,g));ovSet('ins_umur','👥','Kelompok umur terbanyak <b>'+gr[mi]+' tahun</b> ('+g[mi]+' orang, '+ovPct(g[mi],uSum)+'%).');}
+  else ovSet('ins_umur','👥','Data umur belum terisi.');
+  // JK
+  var jkL=oU.filter(r=>r.jk==='L').length,jkP=oU.filter(r=>r.jk==='P').length,jkBase=jkL+jkP;
+  ovSet('ins_jk','⚧', jkBase? 'ODDP: <b>'+jkL+'</b> laki-laki ('+ovPct(jkL,jkBase)+'%) · <b>'+jkP+'</b> perempuan ('+ovPct(jkP,jkBase)+'%).' : 'Data jenis kelamin belum terisi.');
+  // Kecamatan
+  var kcTop=ovTop(C.byKec);
+  ovSet('ins_kec','🗺️', kcTop? 'Kecamatan <b>'+kcTop.name+'</b> tertinggi dengan <b>'+kcTop.val+'</b> ODDP ('+ovPct(kcTop.val,tot)+'% dari total), tersebar di '+Object.keys(C.byKec).length+' kecamatan.' : 'Data kecamatan belum terisi.');
+  // Kabupaten
+  if(C.gKab&&C.gKab.k.length){var iMax=C.gKab.v.indexOf(Math.max.apply(null,C.gKab.v));ovSet('ins_kab','🏛️','Kabupaten <b>'+C.gKab.k[iMax]+'</b> menampung <b>'+C.gKab.v[iMax]+'</b> ODDP ('+ovPct(C.gKab.v[iMax],tot)+'%), dari '+C.gKab.k.length+' kabupaten.');}
+  else ovSet('ins_kab','🏛️','Data kabupaten belum terisi.');
+  // Puskesmas
+  if(C.gPK&&C.gPK.k.length){ovSet('ins_pk','🏥','Puskesmas <b>'+C.gPK.k[0]+'</b> melayani terbanyak (<b>'+C.gPK.v[0]+'</b> ODDP), dari '+C.gPK.k.length+' puskesmas.');}
+  else ovSet('ins_pk','🏥','Data puskesmas belum terisi.');
+  // Desa
+  if(C.gDesa&&C.gDesa.k.length){ovSet('ins_desa','🏘️','Desa <b>'+C.gDesa.k[0]+'</b> tertinggi (<b>'+C.gDesa.v[0]+'</b> ODDP), tersebar di '+C.gDesa.k.length+' desa.');}
+  else ovSet('ins_desa','🏘️','Data desa belum terisi.');
+}
+
+function buildNaratif(C){
+  var side=document.getElementById('ovSide'); if(!side)return;
+  var oU=C.oU, tot=oU.length;
+  var per=document.getElementById('fBulan'); var perLbl=per&&per.value?(per.options[per.selectedIndex]?per.options[per.selectedIndex].text:per.value):'seluruh periode';
+  var kabSel=document.getElementById('fKab'); var kecSel=document.getElementById('fKec');
+  var wil=[]; if(kabSel&&kabSel.value)wil.push(kabSel.value); if(kecSel&&kecSel.value)wil.push('Kec. '+kecSel.value);
+  var wilLbl=wil.length?wil.join(', '):'seluruh wilayah';
+  var cards=[];
+
+  // 1) Ringkasan umum
+  var jkL=oU.filter(r=>r.jk==='L').length,jkP=oU.filter(r=>r.jk==='P').length;
+  cards.push(nrtCard('#3b82f6','📋 Ringkasan Program',
+    '<p>Pada <b>'+perLbl+'</b> untuk <b>'+wilLbl+'</b>, terpantau <b class="hl">'+tot+'</b> ODDP unik, <b>'+C.cgU+'</b> caregiver, <b>'+C.nKader+'</b> kader, dan <b>'+C.nNakes+'</b> tenaga kesehatan.</p>'+
+    '<p>Komposisi jenis kelamin ODDP: <b>'+jkL+'</b> laki-laki dan <b>'+jkP+'</b> perempuan.</p>'));
+
+  // 2) Naratif ODDP (diagnosa, keparahan, status)
+  var dm={};oU.forEach(r=>{if(r.diag)dm[r.diag]=(dm[r.diag]||0)+1;});var dTop=ovTop(dm);
+  var kB=oU.filter(r=>r.keparahan==='Berat').length, kBase=oU.filter(r=>['Ringan','Sedang','Berat'].indexOf(r.keparahan)>=0).length;
+  var sStabil=oU.filter(r=>r.status==='Stabil').length, sBase=oU.filter(r=>['Stabil','Belum Stabil','Amuk'].indexOf(r.status)>=0).length;
+  var pOddp='<p>Dari <b>'+tot+'</b> ODDP, ';
+  pOddp+= dTop? 'diagnosa yang paling banyak ditemui adalah <b>'+dTop.name+'</b> ('+ovPct(dTop.val,tot)+'%). ':'data diagnosa belum lengkap. ';
+  pOddp+= kBase? 'Sebanyak <b>'+ovPct(kB,kBase)+'%</b> tergolong keparahan berat. ':'';
+  pOddp+= '</p>';
+  var pStatus= sBase? '<p>Secara klinis, <b>'+ovPct(sStabil,sBase)+'%</b> berada dalam kondisi stabil'+((sBase-sStabil)>0?', sementara <b>'+(sBase-sStabil)+'</b> orang masih memerlukan pendampingan lebih intensif.':'.')+'</p>':'';
+  cards.push(nrtCard('#8b5cf6','🧠 Kondisi ODDP', pOddp+pStatus));
+
+  // 3) Jaminan & akses layanan
+  var bY=oU.filter(r=>r.bpjs==='Ya').length, bBase=oU.filter(r=>['Ya','Tidak'].indexOf(r.bpjs)>=0).length;
+  var fY=oU.filter(r=>r.faskes==='Ya').length, fBase=oU.filter(r=>['Ya','Tidak'].indexOf(r.faskes)>=0).length;
+  cards.push(nrtCard('#10b981','🩺 Jaminan & Akses Layanan',
+    '<p>Cakupan BPJS mencapai <b class="hl">'+ovPct(bY,bBase)+'%</b>'+(bBase-bY>0?' — masih ada <b>'+(bBase-bY)+'</b> ODDP tanpa jaminan kesehatan yang perlu difasilitasi.':'.')+'</p>'+
+    '<p>Akses ke fasilitas kesehatan: <b>'+ovPct(fY,fBase)+'%</b> tercatat rutin berkunjung.</p>'));
+
+  // 4) Sebaran wilayah
+  var kcTop=ovTop(C.byKec); var desaLine='';
+  if(C.gDesa&&C.gDesa.k.length){var top3=C.gDesa.k.slice(0,3).map((d,i)=>d+' ('+C.gDesa.v[i]+')').join(', ');desaLine='<p>Desa dengan ODDP terbanyak: <b>'+top3+'</b>.</p>';}
+  cards.push(nrtCard('#f59e0b','🗺️ Sebaran Wilayah',
+    (kcTop?'<p>Persebaran mencakup <b>'+Object.keys(C.byKec).length+'</b> kecamatan, dengan konsentrasi tertinggi di <b>'+kcTop.name+'</b> ('+kcTop.val+' ODDP).</p>':'<p>Data wilayah belum terisi.</p>')+desaLine));
+
+  // 5) Caregiver & tenaga pendukung
+  var cgL=C.cg?dedupeBy(C.cg,'nama_pendampingan','pk').filter(r=>r.jk==='L').length:0;
+  var cgP=C.cg?dedupeBy(C.cg,'nama_pendampingan','pk').filter(r=>r.jk==='P').length:0;
+  var rasio=tot>0&&C.nKader>0?(tot/C.nKader).toFixed(1):null;
+  cards.push(nrtCard('#f43f5e','🤝 Pendamping & Tenaga',
+    '<p>Terdapat <b>'+C.cgU+'</b> caregiver aktif'+((cgL+cgP)>0?' ('+cgL+' laki-laki, '+cgP+' perempuan)':'')+' yang mendampingi ODDP di keluarga.</p>'+
+    '<p><b>'+C.nKader+'</b> kader kesehatan jiwa dan <b>'+C.nNakes+'</b> nakes menopang layanan di masyarakat'+(rasio?', dengan rasio sekitar <b>'+rasio+'</b> ODDP per kader.':'.')+'</p>'));
+
+  side.innerHTML=cards.join('');
+}
+function nrtCard(color,title,body){
+  return '<div class="nrt"><div class="nrt-h"><span class="dot" style="background:'+color+'"></span>'+title+'</div>'+body+'</div>';
 }
 
 function kc(i,v,l,c){return '<div class="kc"><div class="i">'+i+'</div><div class="v" style="color:'+c+'">'+v+'</div><div class="l">'+l+'</div></div>';}
