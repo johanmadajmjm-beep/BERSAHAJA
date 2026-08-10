@@ -200,7 +200,7 @@ function mapGASRows(rows){
   RAW=rows.map(r=>{
     const bulan=normBulan(r.bulan);
     return{
-      _nama:      String(r.nama||'').trim(),
+      _nama:      String(r.nama_pendampingan||'').trim(),
       _kab:       String(r.kab||'').trim(),
       _kec:       String(r.kec||'').trim(),
       _pk:        String(r.pk||'').trim(),
@@ -235,7 +235,9 @@ function catScore(v){if(v===null||v===undefined||isNaN(v))return null;if(v>=0&&v
 function catClass(cat){return cat==='Buruk'?'b-bad':cat==='Cukup'?'b-mid':'b-good';}
 function sc(v){const c=catScore(v);return c==='Sangat Baik'?'#fb923c':c==='Baik'?'#34d399':c==='Cukup'?'#d6a536':c==='Buruk'?'#f43f5e':'#3a5575';}
 function catBadge(v){const c=catScore(v);if(!c)return'';const cls=c==='Sangat Baik'?'b-excellent':c==='Baik'?'b-good':c==='Cukup'?'b-mid':'b-bad';return'<span class="kpi-badge '+cls+'">'+c+'</span>';}
-function uniqNama(data){const m={};[...data].sort((a,b)=>String(a._bulan)<String(b._bulan)?-1:1).forEach(r=>{if(r._nama)m[r._nama.trim()]=r;});return Object.values(m);}
+function _norm(v){return String(v==null?'':v).trim().toLowerCase().replace(/\s+/g,' ');}
+function _ck(r){return _norm(r._nama)+'|'+_norm(r._kab)+'|'+_norm(r._desa)+'|'+_norm(r._pk);}
+function uniqNama(data){const m={};[...data].sort((a,b)=>String(a._bulan)<String(b._bulan)?-1:1).forEach(r=>{if(r._nama&&String(r._nama).trim()!=='')m[_ck(r)]=r;});return Object.values(m);}
 function safeEnc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
 
 const DCOLS=['#4a9eff','#2dd4a0','#f5a623','#ff6b6b','#a78bfa','#fb923c','#22d3ee','#4ade80','#e879f9','#facc15'];
@@ -381,7 +383,7 @@ function renderTrend(cid,data,field,color){
 }
 
 const G_OPT={responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:8,font:{size:9},color:'#7090b8'}}},scales:{x:{grid:{display:false},ticks:{font:{size:8},maxRotation:45,color:'#3a5575'}},y:{grid:{color:'rgba(255,255,255,0.025)'},ticks:{color:'#3a5575',font:{size:9}}}}};
-function gCnt(data,gFn,groups,jk){return groups.map(g=>{const m={};data.filter(r=>gFn(r)===g&&r._jk===jk).forEach(r=>r._nama&&(m[r._nama]=1));return Object.keys(m).length;});}
+function gCnt(data,gFn,groups,jk){return groups.map(g=>{const m={};data.filter(r=>gFn(r)===g&&r._jk===jk).forEach(r=>r._nama&&(m[_ck(r)]=1));return Object.keys(m).length;});}
 function mkGDS(labels,L,P){return{labels,datasets:[{label:'L',data:L,backgroundColor:'rgba(59,130,246,0.65)',borderColor:'#3b82f6',borderWidth:1,borderRadius:3},{label:'P',data:P,backgroundColor:'rgba(244,63,94,0.65)',borderColor:'#f43f5e',borderWidth:1,borderRadius:3}]};}
 function renderGender(data){
   const p=getPeriods();['gBulan','gDesa','gPK'].forEach(id=>{if(CH[id])CH[id].destroy();});
@@ -455,7 +457,7 @@ function cleanText(v){return String(v??'').replace(/<[^>]+>/g,' ').replace(/\s+/
 function scorePhrase(cat){return cat==='Sangat Baik'?'sangat baik dan perlu dipertahankan':cat==='Baik'?'baik dengan ruang penguatan pada kasus tertentu':cat==='Cukup'?'cukup dan masih membutuhkan pendampingan lebih konsisten':'buruk sehingga membutuhkan perhatian prioritas';}
 function pct(n,d){return d?Math.round(n/d*100):0;}
 function latestRows(data){const ps=getPeriods();const last=ps[ps.length-1];return last?data.filter(r=>getPK(r)===last):data;}
-function groupUniqueCount(rows,field){const g={};rows.forEach(r=>{const key=r[field]||'Tidak terisi';if(!g[key])g[key]=new Set();if(r._nama)g[key].add(r._nama.trim());});return Object.entries(g).map(([k,set])=>({key:k,n:set.size})).sort((a,b)=>b.n-a.n||a.key.localeCompare(b.key));}
+function groupUniqueCount(rows,field){const g={};rows.forEach(r=>{const key=r[field]||'Tidak terisi';if(!g[key])g[key]=new Set();if(r._nama)g[key].add(_ck(r));});return Object.entries(g).map(([k,set])=>({key:k,n:set.size})).sort((a,b)=>b.n-a.n||a.key.localeCompare(b.key));}
 function avgByGroup(rows,groupField,scoreField){const g={};rows.forEach(r=>{const key=r[groupField]||'Tidak terisi';if(!g[key])g[key]=[];if(r[scoreField]!=null)g[key].push(+r[scoreField]);});return Object.entries(g).map(([key,arr])=>{const avg=arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:null;return{key,avg,n:arr.length,cat:catScore(avg)}}).sort((a,b)=>(b.avg??-1)-(a.avg??-1));}
 function tableRows(items,cols){return items.map(it=>'<tr>'+cols.map(c=>`<td${c.align==='right'?' style="text-align:right;font-weight:700"':''}>${escapeHTML(c.val(it))}</td>`).join('')+'</tr>').join('');}
 function getKeywordSignals(text){

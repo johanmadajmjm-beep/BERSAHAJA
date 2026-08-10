@@ -186,7 +186,9 @@ function catScore(v){
 function catClass(cat){return cat==='Buruk'?'b-bad':cat==='Cukup'?'b-mid':cat==='Sangat Baik'?'b-excellent':'b-good';}
 function sc(v){const c=catScore(v);return c==='Sangat Baik'?'#fb923c':c==='Baik'?'#34d399':c==='Cukup'?'#d6a536':c==='Buruk'?'#f43f5e':'#3a5575';}
 function catBadge(v){const c=catScore(v);if(!c)return'';return'<span class="kpi-badge '+catClass(c)+'">'+c+'</span>';}
-function uniqNama(data){const m={};[...data].sort((a,b)=>String(a._bulan)<String(b._bulan)?-1:1).forEach(r=>{if(r._nama)m[r._nama.trim()]=r;});return Object.values(m);}
+function _norm(v){return String(v==null?'':v).trim().toLowerCase().replace(/\s+/g,' ');}
+function _ck(r){return _norm(r._nama)+'|'+_norm(r._kab)+'|'+_norm(r._desa)+'|'+_norm(r._pk);}
+function uniqNama(data){const m={};[...data].sort((a,b)=>String(a._bulan)<String(b._bulan)?-1:1).forEach(r=>{if(r._nama&&String(r._nama).trim()!=='')m[_ck(r)]=r;});return Object.values(m);}
 function avg(arr){arr=arr.filter(x=>x!=null);return arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:null;}
 function safeEnc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
 

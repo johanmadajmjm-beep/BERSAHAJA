@@ -243,8 +243,9 @@ function renderTable(data){
   var sEl=document.getElementById('narasiSummary'), lEl=document.getElementById('narasiList');
   if(!data.length){ sEl.innerHTML=''; lEl.innerHTML='<div style="padding:30px;text-align:center;color:var(--text3);font-size:13px">Tidak ada data untuk filter ini.</div>'; return; }
 
-  var nKader=new Set(data.map(r=>r.kader).filter(Boolean)).size;
-  var nOddp=new Set(data.map(r=>r.oddp).filter(Boolean)).size;
+  var _nk=function(v){return String(v==null?'':v).trim().toLowerCase().replace(/\s+/g,' ');};
+  var nKader=new Set(data.filter(r=>r.kader).map(r=>_nk(r.kader)+'|'+_nk(r.kab)+'|'+_nk(r.desa)+'|'+_nk(r.pk))).size;
+  var nOddp=new Set(data.filter(r=>r.oddp).map(r=>_nk(r.oddp)+'|'+_nk(r.kab)+'|'+_nk(r.desa)+'|'+_nk(r.pk))).size;
   var nDesa=new Set(data.map(r=>r.desa).filter(Boolean)).size;
   var nPK=new Set(data.map(r=>r.pk).filter(Boolean)).size;
   var adaObs=data.filter(r=>r.observasi).length;

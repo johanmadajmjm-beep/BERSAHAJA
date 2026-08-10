@@ -103,6 +103,26 @@ function kUniqCount(arr, keyFn) {
   arr.forEach(function(r) { var k = keyFn(r); if (k) s[k] = 1; });
   return Object.keys(s).length;
 }
+/* Normalisasi teks + kunci unik komposit (nama + kab + desa + puskesmas),
+   selaras dengan overview.html & halaman dashboard. pkField = 'pk' atau 'asal_pk'. */
+function kNormTxt(v) { return String(v == null ? '' : v).trim().toLowerCase().replace(/\s+/g, ' '); }
+function kCompKey(r, nameField, pkField) {
+  var nm = kNormTxt(r[nameField]);
+  if (!nm) return '';
+  return nm + '|' + kNormTxt(r.kab) + '|' + kNormTxt(r.desa) + '|' + kNormTxt(r[pkField]);
+}
+/* Dedupe ke orang unik, ambil baris TERBARU (bulan terbesar) per orang.
+   nameField+pkField default untuk ODDP: 'nama'+'pk'. */
+function kDedupeLatest(arr, nameField, pkField) {
+  var m = {};
+  arr.slice().sort(function(a, b) {
+    return String(kNormBulan(a.bulan)) < String(kNormBulan(b.bulan)) ? -1 : 1;
+  }).forEach(function(r) {
+    var k = kCompKey(r, nameField, pkField);
+    if (k) m[k] = r; // yang terakhir menang = bulan terbaru
+  });
+  return Object.keys(m).map(function(k) { return m[k]; });
+}
 function kGroupCount(arr, keyFn) {
   var g = {};
   arr.forEach(function(r) {
@@ -364,10 +384,11 @@ var KESWA_EXECUTORS = {
           && (!p.bpjs || kYN(r.bpjs) === p.bpjs)
           && kMatchBulan(r.bulan, p.bulan, p.tahun);
     });
+    var uniq = kDedupeLatest(rows, 'nama', 'pk');
     return {
-      jumlah_oddp: rows.length,
-      laki_laki: rows.filter(function(r) { return kNormJK(r.jk) === 'L'; }).length,
-      perempuan: rows.filter(function(r) { return kNormJK(r.jk) === 'P'; }).length,
+      jumlah_oddp: uniq.length,
+      laki_laki: uniq.filter(function(r) { return kNormJK(r.jk) === 'L'; }).length,
+      perempuan: uniq.filter(function(r) { return kNormJK(r.jk) === 'P'; }).length,
       parameter: p
     };
   },
@@ -376,6 +397,7 @@ var KESWA_EXECUTORS = {
     var rows = window.RAWKESWA.oddp.filter(function(r) {
       return kMatchStr(r.kec, p.kec) && kMatchBulan(r.bulan, p.bulan, p.tahun);
     });
+    rows = kDedupeLatest(rows, 'nama', 'pk');
     var g = kGroupCount(rows, function(r) { return kNormDiag(r.diagnosa) || 'Tidak Diisi'; });
     var sorted = kSortDesc(g);
     return {
@@ -390,6 +412,7 @@ var KESWA_EXECUTORS = {
     var rows = window.RAWKESWA.oddp.filter(function(r) {
       return kMatchStr(r.kec, p.kec) && kMatchBulan(r.bulan, p.bulan, p.tahun);
     });
+    rows = kDedupeLatest(rows, 'nama', 'pk');
     var g = kGroupCount(rows, function(r) { return kNormKeparahan(r.keparahan) || 'Tidak Diisi'; });
     var order = { 'Ringan': 1, 'Sedang': 2, 'Berat': 3, 'Tidak Diisi': 4 };
     var data = Object.entries(g).sort(function(a, b) { return (order[a[0]] || 9) - (order[b[0]] || 9); });
@@ -404,6 +427,7 @@ var KESWA_EXECUTORS = {
     var rows = window.RAWKESWA.oddp.filter(function(r) {
       return kMatchBulan(r.bulan, p.bulan, p.tahun);
     });
+    rows = kDedupeLatest(rows, 'nama', 'pk');
     var field = p.group_by === 'desa' ? 'desa' : (p.group_by === 'pk' ? 'pk' : 'kec');
     var g = kGroupCount(rows, function(r) { return String(r[field] || '').trim(); });
     var sorted = kSortDesc(g, p.top_n).filter(function(e) { return e[0] && e[0] !== 'Tidak Diisi'; });
@@ -459,6 +483,7 @@ var KESWA_EXECUTORS = {
     var rows = window.RAWKESWA.oddp.filter(function(r) {
       return kMatchStr(r.kec, p.kec) && kMatchBulan(r.bulan, p.bulan, p.tahun);
     });
+    rows = kDedupeLatest(rows, 'nama', 'pk');
     var g = kGroupCount(rows, function(r) {
       var s = String(r.kekambuhan || '').trim();
       return s || 'Tidak Diisi';
@@ -475,6 +500,7 @@ var KESWA_EXECUTORS = {
     var rows = window.RAWKESWA.oddp.filter(function(r) {
       return kMatchStr(r.kec, p.kec) && kMatchBulan(r.bulan, p.bulan, p.tahun);
     });
+    rows = kDedupeLatest(rows, 'nama', 'pk');
     var ya = rows.filter(function(r) { return kYN(r.bpjs) === 'Ya'; }).length;
     var tidak = rows.filter(function(r) { return kYN(r.bpjs) === 'Tidak'; }).length;
     var total = ya + tidak;
@@ -492,6 +518,7 @@ var KESWA_EXECUTORS = {
     var rows = window.RAWKESWA.oddp.filter(function(r) {
       return kMatchStr(r.kec, p.kec) && kMatchBulan(r.bulan, p.bulan, p.tahun);
     });
+    rows = kDedupeLatest(rows, 'nama', 'pk');
     var ya = rows.filter(function(r) { return kYN(r.kunjungan_faskes) === 'Ya'; }).length;
     var tidak = rows.filter(function(r) { return kYN(r.kunjungan_faskes) === 'Tidak'; }).length;
     var total = ya + tidak;
@@ -508,6 +535,7 @@ var KESWA_EXECUTORS = {
     var rows = window.RAWKESWA.cg.filter(function(r) {
       return kMatchStr(r.kec, p.kec) && kMatchBulan(r.bulan, p.bulan, p.tahun);
     });
+    rows = kDedupeLatest(rows, 'nama_pendampingan', 'pk');
     return {
       jumlah_caregiver: rows.length,
       laki_laki: rows.filter(function(r) { return kNormJK(r.jk) === 'L'; }).length,
@@ -528,8 +556,8 @@ var KESWA_EXECUTORS = {
     var rows = window.RAWKESWA.kader.filter(function(r) {
       return kMatchStr(r.kec, p.kec) && kMatchBulan(r.bulan, p.bulan, p.tahun);
     });
-    var kaderUniq = kUniqCount(rows, function(r) { return String(r.nama_kader || '').trim(); });
-    var oddpDidampingi = kUniqCount(rows, function(r) { return String(r.nama_oddp || '').trim(); });
+    var kaderUniq = kUniqCount(rows, function(r) { return kCompKey(r, 'nama_kader', 'pk'); });
+    var oddpDidampingi = kUniqCount(rows, function(r) { return kCompKey(r, 'nama_oddp', 'pk'); });
     return {
       jumlah_laporan_kunjungan: rows.length,
       jumlah_kader_aktif: kaderUniq,
@@ -555,7 +583,7 @@ var KESWA_EXECUTORS = {
     var rows = window.RAWKESWA.nakes.filter(function(r) {
       return kMatchStr(r.kec, p.kec) && kMatchBulan(r.bulan, p.bulan, p.tahun);
     });
-    var nakesUniq = kUniqCount(rows, function(r) { return String(r.nama_nakes || '').trim(); });
+    var nakesUniq = kUniqCount(rows, function(r) { return kCompKey(r, 'nama_nakes', 'asal_pk'); });
     var perPK = kSortDesc(kGroupCount(rows, function(r) { return String(r.asal_pk || '').trim(); }), 10);
     return {
       jumlah_laporan: rows.length,
@@ -567,8 +595,8 @@ var KESWA_EXECUTORS = {
   },
 
   getRingkasanKeswa: function(p) {
-    var oddp = window.RAWKESWA.oddp.filter(function(r) { return kMatchBulan(r.bulan, p.bulan, p.tahun); });
-    var cg = window.RAWKESWA.cg.filter(function(r) { return kMatchBulan(r.bulan, p.bulan, p.tahun); });
+    var oddp = kDedupeLatest(window.RAWKESWA.oddp.filter(function(r) { return kMatchBulan(r.bulan, p.bulan, p.tahun); }), 'nama', 'pk');
+    var cg = kDedupeLatest(window.RAWKESWA.cg.filter(function(r) { return kMatchBulan(r.bulan, p.bulan, p.tahun); }), 'nama_pendampingan', 'pk');
     var kader = window.RAWKESWA.kader.filter(function(r) { return kMatchBulan(r.bulan, p.bulan, p.tahun); });
     var nakes = window.RAWKESWA.nakes.filter(function(r) { return kMatchBulan(r.bulan, p.bulan, p.tahun); });
     var diagTop = kSortDesc(kGroupCount(oddp, function(r) { return kNormDiag(r.diagnosa) || 'Tidak Diisi'; }), 3);

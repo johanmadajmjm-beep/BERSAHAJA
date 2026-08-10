@@ -159,8 +159,8 @@ function fetchAll(msg){
 }
 
 function mapODDP(r){return{nama:String(r.nama||'').trim(),jk:normJK(r.jk),umur:parseInt(r.umur)||null,kab:String(r.kab||'').trim(),kec:String(r.kec||'').trim(),desa:String(r.desa||'').trim(),pk:String(r.pk||'').trim(),bulan:normBulan(r.bulan),bpjs:yn(r.bpjs),status:String(r.status||'').trim(),diag:normDiag(r.diagnosa),keparahan:normKeparahan(r.keparahan),faskes:yn(r.kunjungan_faskes)};}
-function mapCG(r){return{nama:String(r.nama||'').trim(),jk:normJK(r.jk),kab:String(r.kab||'').trim(),kec:String(r.kec||'').trim(),bulan:normBulan(r.bulan)};}
-function mapKN(r){return{jk:normJK(r.jk),kab:String(r.kab||'').trim(),kec:String(r.kec||'').trim(),bulan:normBulan(r.bulan),kader:String(r.nama_kader||'').trim(),nakes:String(r.nama_nakes||'').trim()};}
+function mapCG(r){return{nama:String(r.nama||'').trim(),nama_pendampingan:String(r.nama_pendampingan||'').trim(),jk:normJK(r.jk),kab:String(r.kab||'').trim(),kec:String(r.kec||'').trim(),desa:String(r.desa||'').trim(),pk:String(r.pk||'').trim(),bulan:normBulan(r.bulan)};}
+function mapKN(r){return{jk:normJK(r.jk),kab:String(r.kab||'').trim(),kec:String(r.kec||'').trim(),desa:String(r.desa||'').trim(),pk:String(r.pk||'').trim(),asal_pk:String(r.asal_pk||'').trim(),bulan:normBulan(r.bulan),nama_kader:String(r.nama_kader||'').trim(),nama_nakes:String(r.nama_nakes||'').trim(),kader:String(r.nama_kader||'').trim(),nakes:String(r.nama_nakes||'').trim()};}
 
 function uniq(a){return [...new Set(a)].filter(Boolean).sort();}
 function initFilters(){
@@ -176,16 +176,30 @@ function flt(arr){
   var b=document.getElementById('fBulan').value,k=document.getElementById('fKab').value,c=document.getElementById('fKec').value;
   return arr.filter(r=>(!b||r.bulan===b)&&(!k||r.kab===k)&&(!c||r.kec===c));
 }
-// Dedupe ODDP by nama (ambil baris terakhir/terbaru) untuk hitung per-orang
-function dedupeODDP(arr){var m={};arr.slice().sort((a,b)=>String(a.bulan)<String(b.bulan)?-1:1).forEach(r=>{if(r.nama)m[r.nama]=r;});return Object.values(m);}
+// Normalisasi teks: trim, lowercase, spasi ganda jadi satu
+function norm(v){return String(v==null?'':v).trim().toLowerCase().replace(/\s+/g,' ');}
+// Kunci unik komposit: nama + kab + desa + puskesmas (bedakan nama sama di wilayah berbeda)
+function compKey(nameField,pkField,r){return norm(r[nameField])+'|'+norm(r.kab)+'|'+norm(r.desa)+'|'+norm(r[pkField]);}
+// Dedupe generik by kunci komposit (ambil baris terbaru berdasarkan bulan)
+function dedupeBy(arr,nameField,pkField){
+  var m={};
+  arr.slice().sort((a,b)=>String(a.bulan)<String(b.bulan)?-1:1).forEach(r=>{
+    if(r[nameField]&&String(r[nameField]).trim()!=='') m[compKey(nameField,pkField,r)]=r;
+  });
+  return Object.values(m);
+}
+// ODDP: nama + kab + desa + pk
+function dedupeODDP(arr){return dedupeBy(arr,'nama','pk');}
 
 function render(){
   var o=flt(DATA.oddp), cg=flt(DATA.cg), kd=flt(DATA.kader), nk=flt(DATA.nakes);
   var oU=dedupeODDP(o);
-  var cgU=[...new Set(cg.map(r=>r.nama))].filter(Boolean).length;
-
-  var nKader=new Set(kd.map(r=>r.kader).filter(Boolean)).size;
-  var nNakes=new Set(nk.map(r=>r.nakes).filter(Boolean)).size;
+  // Caregiver: nama_pendampingan + kab + desa + pk
+  var cgU=dedupeBy(cg,'nama_pendampingan','pk').length;
+  // Kader: nama_kader + kab + desa + pk
+  var nKader=dedupeBy(kd,'nama_kader','pk').length;
+  // Nakes: nama_nakes + kab + desa + asal_pk (sheet NAKES pakai asal_pk)
+  var nNakes=dedupeBy(nk,'nama_nakes','asal_pk').length;
   document.getElementById('kpi5').innerHTML=
     kc(SVG.brain,oU.length,'ODDP Terpantau','#3b82f6')+
     kc(SVG.hands,cgU,'Caregiver','#10b981')+
