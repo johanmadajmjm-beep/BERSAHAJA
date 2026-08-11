@@ -65,9 +65,9 @@
 
 <div class="ov-wrap">
   <div class="filterbar" id="filterbar" style="display:none">
-    <div class="fg"><label>Bulan</label><select id="fBulan" onchange="render()"><option value="">Semua Periode</option></select></div>
-    <div class="fg"><label>Kabupaten</label><select id="fKab" onchange="render()"><option value="">Semua</option></select></div>
-    <div class="fg"><label>Kecamatan</label><select id="fKec" onchange="render()"><option value="">Semua</option></select></div>
+    <div class="fg"><label>Bulan</label><select id="fBulan" onchange="onFilterChange('fBulan')"><option value="">Semua Periode</option></select></div>
+    <div class="fg"><label>Kabupaten</label><select id="fKab" onchange="onFilterChange('fKab')"><option value="">Semua</option></select></div>
+    <div class="fg"><label>Kecamatan</label><select id="fKec" onchange="onFilterChange('fKec')"><option value="">Semua</option></select></div>
     <div style="margin-left:auto;font-size:10px;color:var(--text3);align-self:center" id="statusLine"></div>
   </div>
 
@@ -185,14 +185,51 @@ function mapCG(r){return{nama:String(r.nama||'').trim(),nama_pendampingan:String
 function mapKN(r){return{jk:normJK(r.jk),kab:String(r.kab||'').trim(),kec:String(r.kec||'').trim(),desa:String(r.desa||'').trim(),pk:String(r.pk||'').trim(),asal_pk:String(r.asal_pk||'').trim(),bulan:normBulan(r.bulan),nama_kader:String(r.nama_kader||'').trim(),nama_nakes:String(r.nama_nakes||'').trim(),kader:String(r.nama_kader||'').trim(),nakes:String(r.nama_nakes||'').trim()};}
 
 function uniq(a){return [...new Set(a)].filter(Boolean).sort();}
+
+/* Gabungan semua baris (sekali saja) untuk sumber opsi filter */
+function allRows(){return [].concat(DATA.oddp,DATA.cg,DATA.kader,DATA.nakes);}
+
+/* Isi satu <select> dengan opsi baru, pertahankan nilai terpilih bila masih valid.
+   labelFn: fungsi ubah value → teks tampil. Return true jika nilai lama tetap valid. */
+function fillSelect(id, values, placeholder, labelFn){
+  var el=document.getElementById(id);
+  var prev=el.value;
+  var still=(!prev)||values.indexOf(prev)>=0;
+  var opts='<option value="">'+placeholder+'</option>';
+  values.forEach(function(v){
+    opts+='<option value="'+esc(v)+'">'+esc(labelFn?labelFn(v):v)+'</option>';
+  });
+  el.innerHTML=opts;
+  el.value=still?prev:'';   // reset ke "Semua" bila nilai lama tak lagi ada
+  return still;
+}
+
+/* Sinkronkan opsi ketiga filter secara saling-mengunci (cascading).
+   Tiap dropdown menampilkan opsi berdasarkan data yang lolos DUA filter lain. */
+function syncFilters(){
+  var b=document.getElementById('fBulan').value;
+  var k=document.getElementById('fKab').value;
+  var c=document.getElementById('fKec').value;
+  var rows=allRows();
+  // Opsi Bulan: batasi oleh kab+kec terpilih
+  var bulanOpt=uniq(rows.filter(r=>(!k||r.kab===k)&&(!c||r.kec===c)).map(r=>r.bulan));
+  // Opsi Kabupaten: batasi oleh bulan+kec terpilih
+  var kabOpt  =uniq(rows.filter(r=>(!b||r.bulan===b)&&(!c||r.kec===c)).map(r=>r.kab));
+  // Opsi Kecamatan: batasi oleh bulan+kab terpilih
+  var kecOpt  =uniq(rows.filter(r=>(!b||r.bulan===b)&&(!k||r.kab===k)).map(r=>r.kec));
+  fillSelect('fBulan',bulanOpt,'Semua Periode',bulanLabel);
+  fillSelect('fKab',  kabOpt,  'Semua');
+  fillSelect('fKec',  kecOpt,  'Semua');
+}
+
 function initFilters(){
-  var allB=uniq([].concat(DATA.oddp,DATA.cg,DATA.kader,DATA.nakes).map(r=>r.bulan));
-  var fb=document.getElementById('fBulan');
-  fb.innerHTML='<option value="">Semua Periode</option>'+allB.map(b=>'<option value="'+b+'">'+bulanLabel(b)+'</option>').join('');
-  var allK=uniq([].concat(DATA.oddp,DATA.cg,DATA.kader,DATA.nakes).map(r=>r.kab));
-  document.getElementById('fKab').innerHTML='<option value="">Semua</option>'+allK.map(k=>'<option value="'+esc(k)+'">'+esc(k)+'</option>');
-  var allC=uniq([].concat(DATA.oddp,DATA.cg,DATA.kader,DATA.nakes).map(r=>r.kec));
-  document.getElementById('fKec').innerHTML='<option value="">Semua</option>'+allC.map(k=>'<option value="'+esc(k)+'">'+esc(k)+'</option>');
+  syncFilters();
+}
+
+/* Dipanggil saat salah satu filter berubah: sinkronkan opsi lalu render */
+function onFilterChange(){
+  syncFilters();
+  render();
 }
 function flt(arr){
   var b=document.getElementById('fBulan').value,k=document.getElementById('fKab').value,c=document.getElementById('fKec').value;
