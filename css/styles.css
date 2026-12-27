@@ -37,7 +37,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 .nav-btn-dl{background:#FFFFFF;color:var(--text);border:1.5px solid var(--border2)}
 .nav-btn-dl:hover{background:var(--accent);border-color:var(--accent);color:#111827}
 #mobileFilterBtn{background:#FFFFFF!important;color:var(--text)!important;border:1.5px solid var(--text)!important;border-radius:var(--r2)!important}
-.kpi-strip{position:relative;background:var(--bg);border-bottom:1px solid var(--border);padding:16px 24px 20px;margin-left:var(--sb-w)}
+.kpi-strip{position:sticky!important;top:var(--nav-h)!important;left:0!important;right:auto!important;background:var(--bg);border-bottom:1px solid var(--border);padding:16px 24px 20px;margin-left:var(--sb-w);z-index:190}
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;max-width:1700px;margin:0 auto}
 
 /* ===== KPI CARD ===== */
