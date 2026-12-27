@@ -161,7 +161,7 @@ window.BersahajaPages = window.BersahajaPages || {};
           labels: months.map(bulanLabel),
           datasets: [{ label: d.label, data, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)', tension: 0.3, fill: true }],
         },
-        options: { responsive: true, scales: { y: { min: 0, max: 3 } }, plugins: { legend: { display: false }, datalabels: { align: 'top', anchor: 'end', color: '#1e293b', font: { size: 10, weight: '600' }, formatter: (v) => v == null ? '' : v.toFixed(1) } } },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 3 } }, plugins: { legend: { display: false }, datalabels: { align: 'top', anchor: 'end', color: '#1e293b', font: { size: 10, weight: '600' }, formatter: (v) => v == null ? '' : v.toFixed(1) } } },
       }));
     });
   }
