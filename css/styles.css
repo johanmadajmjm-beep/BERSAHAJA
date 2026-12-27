@@ -135,7 +135,7 @@ a { color: var(--primary); text-decoration: none; }
 
 .chart-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+grid-template-columns: 1fr;
   gap: 20px;
 }
 
