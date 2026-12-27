@@ -7,12 +7,12 @@
 <link rel="stylesheet" href="styles.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-.ai-dot{width:5px;height:5px;border-radius:50%;background:#10b981;animation:aiDot .8s ease-in-out infinite}
+.ai-dot{width:5px;height:5px;border-radius:50%;background:#FFAB00;animation:aiDot .8s ease-in-out infinite}
 @keyframes aiDot{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
-.ai-narasi{background:linear-gradient(135deg,rgba(16,185,129,.06),rgba(59,130,246,.04));border:1px solid rgba(16,185,129,.15);border-radius:10px;padding:14px 16px;font-size:12px;color:var(--text2);line-height:1.9;margin-bottom:6px}
+.ai-narasi{background:linear-gradient(135deg,rgba(255,171,0,.08),rgba(44,44,44,.03));border:1px solid rgba(255,171,0,.25);border-radius:10px;padding:14px 16px;font-size:12px;color:var(--text2);line-height:1.9;margin-bottom:6px}
 .ai-narasi p{margin-bottom:8px}.ai-narasi p:last-child{margin-bottom:0}
 .ai-narasi strong{color:var(--text);font-weight:600}
-.ai-narasi-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.25);margin-bottom:8px}
+.ai-narasi-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(255,171,0,.18);color:#8a6000;border:1px solid rgba(255,171,0,.35);margin-bottom:8px}
 </style>
 <script src="swr-cache.js"></script>
 <script>
@@ -51,12 +51,12 @@ if(!BERSAHAJA_TOKEN){ window.location.href = 'index.html'; }
   </div>
 </nav>
 
-<button id="mobileFilterBtn" onclick="toggleMobileSidebar()" style="display:none;position:fixed;top:calc(var(--nav-h,64px)+8px);left:10px;z-index:185;background:rgba(59,130,246,.2);color:#60a5fa;border:1px solid rgba(59,130,246,.3);font-family:inherit;font-size:11px;font-weight:600;padding:6px 12px;border-radius:7px;cursor:pointer">☰ Filter</button>
+<button id="mobileFilterBtn" onclick="toggleMobileSidebar()" style="display:none;position:fixed;top:calc(var(--nav-h,64px)+8px);left:10px;z-index:185;background:rgba(255,171,0,.2);color:#8a6000;border:1px solid rgba(255,171,0,.4);font-family:inherit;font-size:11px;font-weight:600;padding:6px 12px;border-radius:7px;cursor:pointer">☰ Filter</button>
 
 <div class="kpi-strip" id="kpiStrip">
   <div class="kpi-grid" id="kpiGrid">
     <div style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--text3);font-size:12px;padding:16px 0">
-      <span style="font-size:18px">⏳</span> <strong style="color:#60a5fa;margin:0 4px">Memuat data dari server...</strong>
+      <span style="font-size:18px">⏳</span> <strong style="color:#8a6000;margin:0 4px">Memuat data dari server...</strong>
     </div>
   </div>
 </div>
@@ -196,7 +196,7 @@ function safeEnc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'
 /* ── DATA & STATE ── */
 const DCOLS=['#4a9eff','#2dd4a0','#f5a623','#ff6b6b','#a78bfa','#fb923c','#22d3ee','#4ade80','#e879f9','#facc15'];
 const CH={};
-Chart.defaults.color='#3a5575';Chart.defaults.borderColor='#1b2e4a';
+Chart.defaults.color='#2C2C2C';Chart.defaults.borderColor='#E0E0E0';
 Chart.defaults.font.family="'Inter',system-ui,sans-serif";Chart.defaults.font.size=10;
 
 let tlMode='tahun';
@@ -476,7 +476,7 @@ function renderTrend(cid,data,field,color){
   const periods=getPeriods();
   const pts=periods.map(p=>{const sub=data.filter(r=>getPK(r)===p);const u=uniqNama(sub);const v=avgByUniq(u,field);return v!==null?parseFloat(v.toFixed(2)):null;});
   const el=document.getElementById(cid);if(!el)return;
-  CH[cid]=new Chart(el,{type:'line',data:{labels:periods.map(getPL),datasets:[{data:pts,borderColor:color,backgroundColor:color+'18',borderWidth:2.5,pointBackgroundColor:pts.map(v=>v===null?'transparent':sc(v)),pointBorderColor:'#070e1b',pointBorderWidth:2,pointRadius:5,pointHoverRadius:7,fill:true,tension:0.35,spanGaps:true}]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:18,right:8}},plugins:{legend:{display:false},tooltip:{backgroundColor:'#111e33',borderColor:'#1b2e4a',borderWidth:1,titleColor:'#dde8f8',bodyColor:'#7090b8',callbacks:{label:c=>' Skor: '+c.raw,afterLabel:c=>{const v=c.raw;return v===null?'':' '+(catScore(v)||'–');}}}},scales:{x:{grid:{color:'rgba(255,255,255,0.025)'},ticks:{color:'#3a5575',font:{size:9},maxRotation:45}},y:{min:0,suggestedMax:3,grace:'12%',grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#3a5575',stepSize:0.5,callback:v=>v>3?'':v.toFixed(1)}}},animation:{onComplete(){const chart=this,ctx=chart.ctx;ctx.save();ctx.font='bold 9px Inter';ctx.textAlign='center';ctx.textBaseline='bottom';chart.data.datasets.forEach((ds,di)=>{chart.getDatasetMeta(di).data.forEach((pt,i)=>{const val=ds.data[i];if(val===null||val===undefined)return;const v=parseFloat(val);ctx.fillStyle=sc(v);const yText=pt.y<18?pt.y+14:pt.y-7;ctx.textBaseline=pt.y<18?'top':'bottom';ctx.fillText(v.toFixed(1),pt.x,yText);});});ctx.restore();}}}});
+  CH[cid]=new Chart(el,{type:'line',data:{labels:periods.map(getPL),datasets:[{data:pts,borderColor:color,backgroundColor:color+'18',borderWidth:2.5,pointBackgroundColor:pts.map(v=>v===null?'transparent':sc(v)),pointBorderColor:'#070e1b',pointBorderWidth:2,pointRadius:5,pointHoverRadius:7,fill:true,tension:0.35,spanGaps:true}]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:18,right:8}},plugins:{legend:{display:false},tooltip:{backgroundColor:'#2C2C2C',borderColor:'#FFAB00',borderWidth:1,titleColor:'#FFFFFF',bodyColor:'#CCCCCC',callbacks:{label:c=>' Skor: '+c.raw,afterLabel:c=>{const v=c.raw;return v===null?'':' '+(catScore(v)||'–');}}}},scales:{x:{grid:{color:'rgba(255,255,255,0.025)'},ticks:{color:'#3a5575',font:{size:9},maxRotation:45}},y:{min:0,suggestedMax:3,grace:'12%',grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#3a5575',stepSize:0.5,callback:v=>v>3?'':v.toFixed(1)}}},animation:{onComplete(){const chart=this,ctx=chart.ctx;ctx.save();ctx.font='bold 9px Inter';ctx.textAlign='center';ctx.textBaseline='bottom';chart.data.datasets.forEach((ds,di)=>{chart.getDatasetMeta(di).data.forEach((pt,i)=>{const val=ds.data[i];if(val===null||val===undefined)return;const v=parseFloat(val);ctx.fillStyle=sc(v);const yText=pt.y<18?pt.y+14:pt.y-7;ctx.textBaseline=pt.y<18?'top':'bottom';ctx.fillText(v.toFixed(1),pt.x,yText);});});ctx.restore();}}}});
 }
 
 /* ── GENDER CHARTS ── */
