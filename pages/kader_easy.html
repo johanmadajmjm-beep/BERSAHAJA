@@ -42,6 +42,17 @@
   </div>
 
 <div class="main">
+  <div class="page-head">
+    <div class="page-head-tools">
+      <button type="button" class="tab-tool" id="filterToggleBtn" aria-expanded="false" onclick="toggleFilterBar()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        <span>Filter</span><span class="tab-badge" id="filterBadge" hidden>0</span>
+      </button>
+    </div>
+    <div class="toolbar">
+      <button onclick="refreshData()" id="refreshBtn" class="tb-btn">🔄 Refresh Data</button>
+    </div>
+  </div>
 <div class="filter-bar" id="filterBar">
   <div class="fg"><span class="fg-lbl">Bulan</span>
     <div class="ms" id="msBulan" data-dim="bulan"><button class="ms-btn" id="msBtnBulan" type="button">Semua</button>
@@ -92,9 +103,6 @@
     </div>
   </div>
   </div>
-  <div class="toolbar">
-    <button onclick="refreshData()" id="refreshBtn" class="tb-btn">🔄 Refresh Data</button>
-  </div>
 
   <div class="card">
     <div class="c-ttl" style="margin-bottom:14px">Distribusi Kunjungan Kader per Wilayah</div>
@@ -120,5 +128,52 @@
 <script src="../js/swr-cache.js"></script>
 <script src="../js/kader.js"></script>
 <script src="../js/filter-ms.js"></script>
+<script>
+(function(){
+  function countActiveFilters(){
+    var n = 0;
+    try{
+      var bar = document.getElementById('filterBar');
+      if(!bar) return 0;
+      bar.querySelectorAll('.ms-btn').forEach(function(btn){
+        var t = (btn.textContent||'').trim();
+        if(t && t !== 'Semua') n++;
+      });
+    }catch(e){}
+    return n;
+  }
+  function refreshBadge(){
+    var badge = document.getElementById('filterBadge');
+    if(!badge) return;
+    var n = countActiveFilters();
+    badge.textContent = n;
+    badge.hidden = n === 0;
+  }
+  window.toggleFilterBar = function(){
+    var main = document.querySelector('.main');
+    var btn = document.getElementById('filterToggleBtn');
+    var open = main.classList.toggle('filters-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.classList.toggle('on', open);
+  };
+  function initBadgeWatch(){
+    var bar = document.getElementById('filterBar');
+    if(!bar) return;
+    bar.addEventListener('click', function(){ setTimeout(refreshBadge, 120); });
+    try{
+      var obs = new MutationObserver(function(){ refreshBadge(); });
+      bar.querySelectorAll('.ms-btn').forEach(function(btn){
+        obs.observe(btn, {childList:true, characterData:true, subtree:true});
+      });
+    }catch(e){}
+    refreshBadge();
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', initBadgeWatch);
+  } else {
+    initBadgeWatch();
+  }
+})();
+</script>
 </body>
 </html>
