@@ -20,7 +20,7 @@ function bulanLabel(b) {
   if (!m) return b || '';
   const names = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
   const idx = parseInt(m[2], 10) - 1;
-  return (names[idx] || m[2]) + ' ' + m[1];
+  return (names[idx] || m[2]) + '-' + m[1].slice(2);
 }
 
 // hitung nilai unik berdasarkan satu atau lebih kolom (digabung sebagai kunci)
