@@ -189,3 +189,39 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 .ai-narasi p{margin-bottom:8px}.ai-narasi p:last-child{margin-bottom:0}
 .ai-narasi strong{color:var(--text);font-weight:600}
 .ai-narasi-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(255,171,0,.18);color:#8a6000;border:1px solid rgba(255,171,0,.35)}
+
+
+/* ===== SIDEBAR: LOGO + NAV MENU (replaces old top navbar) ===== */
+.sb-logo{display:flex;align-items:center;gap:10px;padding:14px 10px 16px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px}
+.sb-nav{display:flex;flex-direction:column;gap:2px;padding:4px 0 12px}
+.sb-nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#D4D4D8;text-decoration:none;font-size:13px;font-weight:600;transition:.15s}
+.sb-nav-item:hover{background:rgba(255,255,255,.06)}
+.sb-nav-item.active{background:var(--accent);color:#111827}
+.sb-divider{height:1px;background:rgba(255,255,255,.08);margin:4px 0 12px}
+
+/* ===== FILTER BAR (horizontal, in main content area) ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:16px}
+.filter-bar .sb-sec{flex:1;min-width:150px;margin-bottom:0;border-bottom:none;border-right:1px solid var(--border);padding-right:14px}
+.filter-bar .sb-sec:last-child{border-right:none;padding-right:0}
+.filter-bar .sb-lbl{color:var(--text3)}
+.filter-bar .sb-chv{color:var(--text4)}
+.filter-bar .ctrl-btn{background:var(--surface2);color:var(--text2)}
+.filter-bar .ctrl-btn:hover{background:var(--surface3)}
+.filter-bar .tl-tab{background:var(--surface2);color:var(--text3)}
+.filter-bar .tl-tab:hover{background:var(--surface3)}
+.filter-bar .tl-tab.active{background:var(--accent);color:#111827}
+.filter-bar .fb{color:var(--text2)}
+.filter-bar .fb:hover{background:var(--surface2)}
+.filter-bar .fb.on{color:var(--text);font-weight:600}
+.filter-bar .tl-list,.filter-bar .sel-list,.filter-bar .fb-list{max-height:170px}
+.filter-bar .sb-search{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:12px;padding:7px 10px;border-radius:7px;margin-bottom:8px;font-family:inherit}
+@media(max-width:1100px){.filter-bar{flex-direction:column}.filter-bar .sb-sec{border-right:none;border-bottom:1px solid var(--border);padding-right:0;padding-bottom:10px}.filter-bar .sb-sec:last-child{border-bottom:none;padding-bottom:0}}
+
+/* ===== TOOLBAR (action buttons, in main content area) ===== */
+.toolbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:16px}
+.tb-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:8px 14px;border-radius:var(--r2);cursor:pointer;transition:.15s;border:1.5px solid var(--text);background:#FFFFFF;color:var(--text);font-family:inherit}
+.tb-btn:hover{background:var(--surface2)}
+.tb-btn-ai{background:var(--accent);border-color:var(--accent);color:#111827}
+.tb-btn-ai:hover{background:#E08E00;border-color:#E08E00}
+.tb-btn-dl{background:#FFFFFF;color:var(--text);border:1.5px solid var(--border2)}
+.tb-btn-dl:hover{background:var(--accent);border-color:var(--accent);color:#111827}
