@@ -14,6 +14,7 @@
 .ai-narasi strong{color:var(--text);font-weight:600}
 .ai-narasi-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.25);margin-bottom:8px}
 </style>
+<script src="swr-cache.js"></script>
 <script>
 /* ── GANTI dengan URL deploy GAS kamu ── */
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzBjyrkhksYbQhv6RxnzHe_6j4QT_bzmeLdWjvwIL9AJnCITyylm3tlVJr9rJHaHm4i3g/exec';
@@ -176,9 +177,7 @@ function fetchFromGAS(showMsg){
   _gasFetching=true;
   const btn=document.getElementById('refreshBtn');
   if(btn){btn.textContent='⏳ Memuat...';btn.disabled=true;}
-  fetch(GAS_URL+'?action=cg&token='+encodeURIComponent(BERSAHAJA_TOKEN))
-  .then(r=>r.json())
-  .then(data=>{
+  gasFetchSWR('cg', BERSAHAJA_TOKEN, function(data, meta){
     _gasFetching=false;
     if(btn){btn.textContent='🔄 Refresh Data';btn.disabled=false;}
     if(!data.success){
@@ -186,13 +185,12 @@ function fetchFromGAS(showMsg){
       showToast('⚠️ '+data.error);return;
     }
     mapGASRows(data.rows||[]);
-    if(showMsg!==false)showToast('✅ Data Caregiver dimuat: '+RAW.length+' baris');
-  })
-  .catch(err=>{
+    if(showMsg!==false && !meta.fromCache)showToast('✅ Data Caregiver dimuat: '+RAW.length+' baris');
+  }, { onError: function(err){
     _gasFetching=false;
     if(btn){btn.textContent='🔄 Refresh Data';btn.disabled=false;}
     showToast('⚠️ Gagal terhubung ke server: '+err.message);
-  });
+  }});
 }
 function refreshData(){fetchFromGAS(true);}
 
