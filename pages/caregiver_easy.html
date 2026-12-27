@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../css/styles.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-.ai-dot{width:5px;height:5px;border-radius:50%;background:#FFAB00;animation:aiDot .8s ease-in-out infinite}
+.ai-dot{width:5px;height:5px;border-radius:50%;background:#F59E0B;animation:aiDot .8s ease-in-out infinite}
 @keyframes aiDot{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
 .ai-narasi{background:linear-gradient(135deg,rgba(255,171,0,.08),rgba(44,44,44,.03));border:1px solid rgba(255,171,0,.25);border-radius:10px;padding:14px 16px;font-size:12px;color:var(--text2);line-height:1.9;margin-bottom:6px}
 .ai-narasi p{margin-bottom:8px}.ai-narasi p:last-child{margin-bottom:0}
@@ -238,7 +238,7 @@ function _ck(r){return _norm(r._nama)+'|'+_norm(r._kab)+'|'+_norm(r._desa)+'|'+_
 function uniqNama(data){const m={};[...data].sort((a,b)=>String(a._bulan)<String(b._bulan)?-1:1).forEach(r=>{if(r._nama&&String(r._nama).trim()!=='')m[_ck(r)]=r;});return Object.values(m);}
 function safeEnc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
 
-const DCOLS=['#4a9eff','#2dd4a0','#f5a623','#ff6b6b','#a78bfa','#F59E0B','#22d3ee','#4ade80','#e879f9','#facc15'];
+const DCOLS=['#111827'];
 const CH={};
 Chart.defaults.color='#2C2C2C';Chart.defaults.borderColor='#E0E0E0';
 Chart.defaults.font.family="'Inter',system-ui,sans-serif";Chart.defaults.font.size=10;
@@ -615,7 +615,7 @@ function downloadPDF(){
   const kpiRows=kpis.map(k=>{
     const v=avgByUniq(uniq,k.field);
     const cat=catScore(v)||'–';
-    const catColor=cat==='Sangat Baik'?'#d97706':cat==='Baik'?'#059669':cat==='Cukup'?'#b45309':'#dc2626';
+    const catColor=cat==='Sangat Baik'?'#F59E0B':cat==='Baik'?'#92610A':cat==='Cukup'?'#6B7280':'#dc2626';
     const bar=v!==null?`<div style="display:inline-block;width:${(v/3*80).toFixed(0)}px;height:6px;background:${catColor};border-radius:3px;vertical-align:middle;margin-right:6px"></div>`:'';
     return `<tr><td>${k.icon||'📊'} ${k.label||k.lbl||'–'}</td><td style="text-align:center;font-weight:700;font-size:13px">${v!==null?v.toFixed(2):'–'}</td><td>${bar}<span style="color:${catColor};font-weight:700;font-size:11px">${cat}</span></td></tr>`;
   }).join('');
@@ -641,7 +641,7 @@ function downloadPDF(){
     [['_desa','Desa'],['_kec','Kecamatan'],['_pk','Puskesmas']].forEach(([gf,gl])=>{
       avgByGroup(data,gf,k.field).forEach((x,i)=>{
         const cat=catScore(x.avg)||'–';
-        const catColor=cat==='Sangat Baik'?'#d97706':cat==='Baik'?'#059669':cat==='Cukup'?'#b45309':'#dc2626';
+        const catColor=cat==='Sangat Baik'?'#F59E0B':cat==='Baik'?'#92610A':cat==='Cukup'?'#6B7280':'#dc2626';
         const bar=x.avg!==null?`<div style="display:inline-block;width:${(x.avg/3*60).toFixed(0)}px;height:5px;background:${catColor};border-radius:3px;vertical-align:middle;margin-right:4px"></div>`:'';
         rows+=`<tr class="${i%2===0?'':'alt'}"><td>${gl}</td><td style="font-weight:600">${escapeHTML(x.key)}</td><td style="text-align:center;font-weight:700">${x.avg!==null?x.avg.toFixed(2):'–'}</td><td>${bar}<span style="color:${catColor};font-weight:600;font-size:10px">${cat}</span></td><td style="text-align:center;color:#666">${x.n}</td></tr>`;
       });
@@ -659,15 +659,15 @@ function downloadPDF(){
   const overallVals=kpis.map(k=>avgByUniq(uniq,k.field)).filter(v=>v!==null);
   const overall=overallVals.length?overallVals.reduce((a,b)=>a+b,0)/overallVals.length:null;
   const overallCat=catScore(overall)||'–';
-  const overallColor=overallCat==='Sangat Baik'?'#d97706':overallCat==='Baik'?'#059669':overallCat==='Cukup'?'#b45309':'#dc2626';
+  const overallColor=overallCat==='Sangat Baik'?'#F59E0B':overallCat==='Baik'?'#92610A':overallCat==='Cukup'?'#6B7280':'#dc2626';
   const filterInfo=[SEL.kab.size?'Kab: '+[...SEL.kab].join(', '):'',SEL.kec.size?'Kec: '+[...SEL.kec].join(', '):'',SEL.pk.size?'PKM: '+[...SEL.pk].join(', '):'',SEL.desa.size?'Desa: '+[...SEL.desa].join(', '):''].filter(Boolean).join(' | ')||'Semua wilayah';
 
   const style=`
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Inter',Arial,sans-serif;color:#1a1a2e;background:#f8f9fc;font-size:12px;line-height:1.6}
+    body{font-family:'Inter',Arial,sans-serif;color:#111827;background:#F4F5F7;font-size:12px;line-height:1.6}
     .page{max-width:900px;margin:0 auto;background:#fff}
-    .cover{background:linear-gradient(135deg,#059669 0%,#065f46 50%,#0f172a 100%);color:#fff;padding:48px 40px 36px;position:relative;overflow:hidden}
+    .cover{background:linear-gradient(135deg,#111827 0%,#111827 50%,#111827 100%);color:#fff;padding:48px 40px 36px;position:relative;overflow:hidden}
     .cover::after{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.05)}
     .cover-logo{margin-bottom:14px;line-height:0}
     .cover-brand{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:24px}
@@ -677,30 +677,30 @@ function downloadPDF(){
     .cover-meta-item{display:flex;flex-direction:column;gap:2px}
     .cover-meta-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
     .cover-meta-val{font-size:13px;font-weight:600;color:#fff}
-    .score-box{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid #16a34a;border-radius:12px;padding:20px 28px;margin:24px 40px;display:flex;align-items:center;gap:28px}
+    .score-box{background:linear-gradient(135deg,#FFFBEB,#FFFBEB);border:2px solid #F59E0B;border-radius:12px;padding:20px 28px;margin:24px 40px;display:flex;align-items:center;gap:28px}
     .score-num{font-size:48px;font-weight:700;color:${overallColor};line-height:1}
-    .score-info h3{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:4px}
-    .score-info p{font-size:11px;color:#475569;line-height:1.6}
+    .score-info h3{font-size:14px;font-weight:700;color:#111827;margin-bottom:4px}
+    .score-info p{font-size:11px;color:#6B7280;line-height:1.6}
     .score-badge{display:inline-block;background:${overallColor};color:#fff;font-size:11px;font-weight:700;padding:3px 12px;border-radius:20px;margin-top:6px}
     .kpi-section{padding:0 40px 24px}
-    .section-title{font-size:13px;font-weight:700;color:#0f172a;text-transform:uppercase;letter-spacing:.06em;margin:24px 0 10px;padding-bottom:6px;border-bottom:2px solid #e2e8f0;display:flex;align-items:center;gap:8px}
-    .section-title::before{content:'';display:inline-block;width:4px;height:16px;background:#059669;border-radius:2px}
+    .section-title{font-size:13px;font-weight:700;color:#111827;text-transform:uppercase;letter-spacing:.06em;margin:24px 0 10px;padding-bottom:6px;border-bottom:2px solid #E5E7EB;display:flex;align-items:center;gap:8px}
+    .section-title::before{content:'';display:inline-block;width:4px;height:16px;background:#111827;border-radius:2px}
     table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:11.5px}
-    th{background:#065f46;color:#fff;padding:8px 10px;text-align:left;font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
-    td{padding:7px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
-    tr.alt td{background:#f8fafc}
-    tr:hover td{background:#f0fdf4}
-    .narasi-block{margin:0 40px 20px;background:#fafbff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
-    .narasi-header{background:#065f46;color:#fff;padding:10px 16px;font-size:12px;font-weight:700;letter-spacing:.04em}
-    .narasi-body{padding:14px 16px;font-size:11.5px;color:#334155;line-height:1.85}
-    .narasi-body h4{font-size:11px;font-weight:700;color:#0f172a;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.05em}
+    th{background:#111827;color:#fff;padding:8px 10px;text-align:left;font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+    td{padding:7px 10px;border-bottom:1px solid #E5E7EB;vertical-align:middle}
+    tr.alt td{background:#F9FAFB}
+    tr:hover td{background:#FFFBEB}
+    .narasi-block{margin:0 40px 20px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:10px;overflow:hidden}
+    .narasi-header{background:#111827;color:#fff;padding:10px 16px;font-size:12px;font-weight:700;letter-spacing:.04em}
+    .narasi-body{padding:14px 16px;font-size:11.5px;color:#374151;line-height:1.85}
+    .narasi-body h4{font-size:11px;font-weight:700;color:#111827;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.05em}
     .narasi-body p{margin-bottom:8px}
-    .narasi-body strong{color:#065f46}
-    .narasi-body em{color:#475569;font-style:italic}
+    .narasi-body strong{color:#111827}
+    .narasi-body em{color:#6B7280;font-style:italic}
     .section-break{padding:0 40px;margin-bottom:8px}
-    .footer{background:#0f172a;color:rgba(255,255,255,.5);padding:16px 40px;font-size:10px;display:flex;justify-content:space-between;align-items:center;margin-top:32px}
+    .footer{background:#111827;color:rgba(255,255,255,.5);padding:16px 40px;font-size:10px;display:flex;justify-content:space-between;align-items:center;margin-top:32px}
     .footer strong{color:rgba(255,255,255,.8)}
-    .divider{height:1px;background:linear-gradient(90deg,#e2e8f0,#059669,#e2e8f0);margin:0 40px 20px}
+    .divider{height:1px;background:linear-gradient(90deg,#E5E7EB,#111827,#E5E7EB);margin:0 40px 20px}
     @media print{@page{margin:10mm;size:A4}body{background:#fff}.page{max-width:100%}.cover,.score-box,th,.narasi-header,.footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
   `;
 
