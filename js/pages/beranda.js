@@ -131,8 +131,8 @@ window.BersahajaPages = window.BersahajaPages || {};
       panel.querySelectorAll('input[type=checkbox]').forEach((cb) => {
         cb.addEventListener('change', () => {
           const allOptions = getOptions(field);
-          const checkedVals = Array.from(panel.querySelectorAll('input[type=checkbox]:checked')).map((c) => c.value);
-          filter[field] = checkedVals.length === allOptions.length ? null : new Set(checkedVals);
+                  const checkedVals = Array.from(panel.querySelectorAll('input[type=checkbox]:checked')).map((c) => BersahajaUtils.norm(c.value));
+        filter[field] = checkedVals.length === allOptions.length ? null : new Set(checkedVals);
           renderFilterBar(onChange);
           onChange();
         });
