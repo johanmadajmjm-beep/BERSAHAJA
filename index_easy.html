@@ -211,7 +211,7 @@ body{
 }
 .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);margin:0 40px}
 
-.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}.dash-grid > *:nth-child(5):nth-last-child(1){grid-column:1 / -1}
 @media(max-width:680px){.dash-grid{grid-template-columns:1fr}}
 
 .dash-card{
