@@ -1,5 +1,10 @@
 // BERSAHAJA — utilitas normalisasi, dedup, dan router sederhana
 
+// daftarkan plugin Chart.js untuk menampilkan label angka langsung pada grafik
+if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {
+  Chart.register(ChartDataLabels);
+}
+
 function norm(s) {
   return (s == null ? '' : String(s)).trim().toLowerCase();
 }
