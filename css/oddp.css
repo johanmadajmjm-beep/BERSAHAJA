@@ -226,6 +226,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 .ms-list .fb::before{content:'';position:absolute;left:7px;top:50%;transform:translateY(-50%);width:14px;height:14px;border:1.5px solid var(--border2);border-radius:4px;background:var(--surface);transition:.12s}
 .ms-list .fb.on::before{background:var(--accent);border-color:var(--accent)}
 .ms-list .fb.on::after{content:'';position:absolute;left:12px;top:46%;width:4px;height:8px;border-right:2px solid #111827;border-bottom:2px solid #111827;transform:translateY(-60%) rotate(45deg)}
+.ms-list .fb-dot{display:none}
 .ms-list .tl-item,.ms-list .sel-item{color:var(--text2);position:relative;padding-left:26px}
 .ms-list .tl-item::before,.ms-list .sel-item::before{content:'';position:absolute;left:7px;top:50%;transform:translateY(-50%);width:14px;height:14px;border:1.5px solid var(--border2);border-radius:4px;background:var(--surface);transition:.12s}
 .ms-list .tl-item.on::before,.ms-list .sel-item.on::before{background:var(--accent);border-color:var(--accent)}
