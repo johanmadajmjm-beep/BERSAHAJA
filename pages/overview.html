@@ -48,9 +48,9 @@
 </head>
 <body>
 <nav class="nav">
-  <a href="index_easy.html" class="nav-brand"><span class="nav-brand-text">📊 BERSAHAJA</span></a>
+  <a href="../index.html" class="nav-brand"><span class="nav-brand-text">📊 BERSAHAJA</span></a>
   <div class="nav-links">
-    <a href="index_easy.html" class="nav-link">🏠 Home</a>
+    <a href="../index.html" class="nav-link">🏠 Home</a>
     <a href="overview.html" class="nav-link active">📊 Overview</a>
     <a href="oddp_easy.html" class="nav-link">🧠 ODDP</a>
     <a href="caregiver_easy.html" class="nav-link">🤝 Caregiver</a>
@@ -111,7 +111,7 @@
 <script>
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzBjyrkhksYbQhv6RxnzHe_6j4QT_bzmeLdWjvwIL9AJnCITyylm3tlVJr9rJHaHm4i3g/exec';
 var TOKEN = localStorage.getItem('bersahaja_token');
-if(!TOKEN){ window.location.href='index.html'; }
+if(!TOKEN){ window.location.href='../index.html'; }
 
 var DATA={oddp:[],cg:[],kader:[],nakes:[]}, CH={};
 Chart.defaults.color='#374151';Chart.defaults.borderColor='#E5E7EB';Chart.defaults.font.family="'Inter',system-ui,sans-serif";Chart.defaults.font.size=10;
@@ -154,7 +154,7 @@ function normDiag(d){var s=String(d||'').trim().toLowerCase().replace(/\s+/g,' '
 function normKeparahan(v){var s=String(v||'').trim().toLowerCase();if(s.indexOf('ringan')>=0)return'Ringan';if(s.indexOf('sedang')>=0)return'Sedang';if(s.indexOf('berat')>=0)return'Berat';return '';}
 
 window.addEventListener('DOMContentLoaded', function(){ fetchAll(false); });
-function doLogout(){localStorage.clear();window.location.href='index.html';}
+function doLogout(){localStorage.clear();window.location.href='../index.html';}
 function refreshData(){fetchAll(true);}
 
 var _fetchActions=['oddp','cg','kader','nakes'];
@@ -170,7 +170,7 @@ function fetchAll(msg){
   _fetchActions.forEach(function(action){
     gasFetchSWR(action, TOKEN, function(d, meta){
       if(!d.success){
-        if(d.error&&d.error.indexOf('login')>=0){window.location.href='index.html';return;}
+        if(d.error&&d.error.indexOf('login')>=0){window.location.href='../index.html';return;}
         showToast('⚠️ '+d.error);
         if(!meta.fromCache){ networkSettled++; if(btn && networkSettled>=_fetchActions.length){btn.textContent='🔄 Refresh';btn.disabled=false;} }
         return;
