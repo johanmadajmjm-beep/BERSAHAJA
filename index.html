@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BERSAHAJA — Monitoring Kesehatan Jiwa</title>
+<link rel="stylesheet" href="css/styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+
+<div id="landing" class="landing">
+  <div class="landing-card">
+    <h1>BERSAHAJA</h1>
+    <p>Sistem monitoring program kesehatan jiwa berbasis komunitas — ODDP, Caregiver, Kader, dan Nakes.</p>
+    <form id="landing-login-form">
+      <input type="text" placeholder="Username" autocomplete="username" />
+      <input type="password" placeholder="Password" autocomplete="current-password" />
+      <button type="submit">Masuk</button>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="app-shell" style="display:none;">
+  <aside class="sidebar">
+    <div class="brand">BERSAHAJA</div>
+    <nav>
+      <a href="#/beranda">Beranda</a>
+      <a href="#/oddp">ODDP</a>
+      <a href="#/caregiver">Caregiver</a>
+      <a href="#/kader">Kader</a>
+      <a href="#/nakes">Nakes</a>
+      <a href="#/tabel">Tabel</a>
+    </nav>
+  </aside>
+  <main class="main-content" id="main-content">
+    <div class="empty-state">Memuat...</div>
+  </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/pages/beranda.js"></script>
+<script src="js/pages/oddp.js"></script>
+<script src="js/pages/caregiver.js"></script>
+<script src="js/pages/kader.js"></script>
+<script src="js/pages/nakes.js"></script>
+<script src="js/pages/tabel.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
