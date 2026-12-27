@@ -57,7 +57,7 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
 <div class="main" id="main">
   <div class="filter-bar" id="filterBar">
   <div class="fg"><span class="fg-lbl">Timeline</span>
-    <div class="ms" id="msTL"><button class="ms-btn" id="msBtnTL" type="button">Semua</button>
+    <div class="ms" id="msTL" data-dim="tl"><button class="ms-btn" id="msBtnTL" type="button">Semua</button>
       <div class="ms-panel" id="msPanelTL" hidden>
         <div class="tl-tabs">
           <button class="tl-tab active" id="tabTahun" onclick="setTL('tahun')">Tahun</button>
@@ -70,7 +70,7 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
     </div>
   </div>
   <div class="fg"><span class="fg-lbl">Kabupaten</span>
-    <div class="ms" id="msKab"><button class="ms-btn" id="msBtnKab" type="button">Semua</button>
+    <div class="ms" id="msKab" data-dim="kab"><button class="ms-btn" id="msBtnKab" type="button">Semua</button>
       <div class="ms-panel" id="msPanelKab" hidden>
         <div class="ms-list" id="kabList"></div>
         <div class="ms-foot"><button class="ms-clear" onclick="slAll('kab')">✓ Semua</button><button class="ms-clear" onclick="slClear('kab')">✕ Hapus</button></div>
@@ -78,7 +78,7 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
     </div>
   </div>
   <div class="fg"><span class="fg-lbl">Kecamatan</span>
-    <div class="ms" id="msKec"><button class="ms-btn" id="msBtnKec" type="button">Semua</button>
+    <div class="ms" id="msKec" data-dim="kec"><button class="ms-btn" id="msBtnKec" type="button">Semua</button>
       <div class="ms-panel" id="msPanelKec" hidden>
         <div class="ms-list" id="kecList"></div>
         <div class="ms-foot"><button class="ms-clear" onclick="slAll('kec')">✓ Semua</button><button class="ms-clear" onclick="slClear('kec')">✕ Hapus</button></div>
@@ -86,7 +86,7 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
     </div>
   </div>
   <div class="fg"><span class="fg-lbl">Puskesmas</span>
-    <div class="ms" id="msPK"><button class="ms-btn" id="msBtnPK" type="button">Semua</button>
+    <div class="ms" id="msPK" data-dim="pk"><button class="ms-btn" id="msBtnPK" type="button">Semua</button>
       <div class="ms-panel" id="msPanelPK" hidden>
         <div class="ms-list" id="pkList"></div>
         <div class="ms-foot"><button class="ms-clear" onclick="slAll('pk')">✓ Semua</button><button class="ms-clear" onclick="slClear('pk')">✕ Hapus</button></div>
@@ -94,7 +94,7 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
     </div>
   </div>
   <div class="fg"><span class="fg-lbl">Desa</span>
-    <div class="ms" id="msDesa"><button class="ms-btn" id="msBtnDesa" type="button">Semua</button>
+    <div class="ms" id="msDesa" data-dim="desa"><button class="ms-btn" id="msBtnDesa" type="button">Semua</button>
       <div class="ms-panel" id="msPanelDesa" hidden>
         <div class="ms-list" id="desaList"></div>
         <div class="ms-foot"><button class="ms-clear" onclick="slAll('desa')">✓ Semua</button><button class="ms-clear" onclick="slClear('desa')">✕ Hapus</button></div>
@@ -102,7 +102,7 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
     </div>
   </div>
   <div class="fg"><span class="fg-lbl">Filter ODDP</span>
-    <div class="ms" id="msNama"><button class="ms-btn" id="msBtnNama" type="button">Semua</button>
+    <div class="ms" id="msNama" data-dim="nama"><button class="ms-btn" id="msBtnNama" type="button">Semua</button>
       <div class="ms-panel" id="msPanelNama" hidden>
         <input type="text" class="ms-search" id="namaSearch" placeholder="Cari nama ODDP…" oninput="buildNamaList()">
         <div class="ms-list" id="namaList"></div>
