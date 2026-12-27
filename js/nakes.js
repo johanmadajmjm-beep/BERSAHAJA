@@ -1,6 +1,5 @@
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzBjyrkhksYbQhv6RxnzHe_6j4QT_bzmeLdWjvwIL9AJnCITyylm3tlVJr9rJHaHm4i3g/exec';
 var TOKEN = localStorage.getItem('bersahaja_token');
-if(!TOKEN){ window.location.href='../index.html'; }
 
 var RAW=[], CH={};
 var SEL={bulan:new Set(),kab:new Set(),kec:new Set(),pk:new Set(),desa:new Set(),nakes:new Set()};
