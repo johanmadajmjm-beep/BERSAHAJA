@@ -37,7 +37,7 @@ function fetchFromGAS(showMsg){
     _gasFetching=false;
     if(btn){btn.textContent='🔄 Refresh Data';btn.disabled=false;}
     if(!data.success){
-      if(data.error&&data.error.includes('login')){window.location.href='../index.html';return;}
+      if(data.error&&data.error.includes('login')){console.warn('Auth error:',data.error);return;}console.log('Logged out (redirect disabled for testing)');
       showToast('⚠️ '+data.error);return;
     }
     mapGASRows(data.rows||[]);
@@ -452,7 +452,7 @@ function doLogout(){
   localStorage.removeItem('bersahaja_token');
   localStorage.removeItem('bersahaja_username');
   localStorage.removeItem('bersahaja_role');
-  window.location.href='../index.html';
+  console.log('Logged out (redirect disabled for testing)');
 }
 
 function downloadPDF(){
