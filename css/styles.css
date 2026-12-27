@@ -56,7 +56,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 .b-bad{background:#FEF2F2;color:var(--danger)}
 
 /* ===== SIDEBAR ===== */
-.layout{display:flex;padding-top:var(--nav-h)}
+.layout{display:flex;padding-top:var(--nav-h)!important}
 .sidebar{position:fixed;top:var(--nav-h);left:0;bottom:0;width:var(--sb-w);background:var(--sidebar-bg);overflow-y:auto;padding:16px 14px 40px;z-index:150}
 .sb-sec{margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.06)}
 .sb-head{display:flex;align-items:center;justify-content:space-between;padding:12px 6px;cursor:pointer;user-select:none}
