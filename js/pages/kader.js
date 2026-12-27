@@ -153,7 +153,7 @@ window.BersahajaPages = window.BersahajaPages || {};
     chart = new Chart(ctx, {
       type: 'bar',
       data: { labels, datasets: [{ label: 'Jumlah Kunjungan', data, backgroundColor: '#7c3aed' }] },
-      options: { responsive: true, plugins: { legend: { display: false }, datalabels: { align: 'top', anchor: 'end', color: '#1e293b', font: { size: 11, weight: '600' }, formatter: (v) => v == null ? '' : v } } },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { align: 'top', anchor: 'end', color: '#1e293b', font: { size: 11, weight: '600' }, formatter: (v) => v == null ? '' : v } } },
     });
   }
 
