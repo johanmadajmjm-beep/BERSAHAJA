@@ -11,7 +11,6 @@
 /* ── GANTI dengan URL deploy GAS kamu ── */
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzBjyrkhksYbQhv6RxnzHe_6j4QT_bzmeLdWjvwIL9AJnCITyylm3tlVJr9rJHaHm4i3g/exec';
 var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
-if(!BERSAHAJA_TOKEN){ window.location.href = '../index.html'; }
 </script>
 </head>
 <body>
@@ -38,7 +37,7 @@ if(!BERSAHAJA_TOKEN){ window.location.href = '../index.html'; }
     
     <button onclick="refreshData()" id="refreshBtn" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:7px 12px;border-radius:8px;cursor:pointer;background:#FFFFFF;color:#000;border:1.5px solid #000;font-family:inherit">🔄 Refresh Data</button>
     <a href="uploader.html" style="display:none">📤 Upload Data</a>
-    <button onclick="doLogout()" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:7px 12px;border-radius:8px;cursor:pointer;background:#FFFFFF;color:#b91c1c;border:1.5px solid #b91c1c;font-family:inherit">🚪 Keluar</button>
+    
     <button id="globalAiBtn" class="nav-btn nav-btn-ai" onclick="generateAllCaregiverAnalysis()">✨ Generate Analisis AI</button>
     <button class="nav-btn nav-btn-dl" onclick="downloadPDF()">⬇ Laporan</button>
   </div>
