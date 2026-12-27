@@ -219,6 +219,11 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 .ms-item:hover{background:var(--surface2)}
 .ms-item input{margin:2px 0 0;flex-shrink:0;accent-color:var(--accent);cursor:pointer}
 .ms-item span{white-space:normal;word-break:break-word}
+.ms-list .fb{color:var(--text2);background:transparent;width:100%;text-align:left}
+.ms-list .fb:hover{background:var(--surface2)}
+.ms-list .fb.on{color:var(--text);font-weight:600}
+.ms-list .fb .fb-nm{color:inherit}
+.ms-list .tl-item,.ms-list .sel-item{color:var(--text2)}
 .ms-empty{padding:8px;font-size:11px;color:var(--text4)}
 .ms-foot{border-top:1px solid var(--border);margin-top:5px;padding-top:5px;display:flex;gap:4px}
 .ms-clear{flex:1;border:none;background:transparent;color:var(--text3);font-size:11px;font-family:inherit;padding:5px;border-radius:6px;cursor:pointer}
