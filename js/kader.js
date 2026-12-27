@@ -74,6 +74,7 @@ function slAll(key){SEL[key]=new Set(uniq(RAW.map(r=>r[key])));if(key==='bulan')
 function slClear(key){SEL[key]=new Set();if(key==='bulan')buildBulan();else buildFB(key,key+'List');render();}
 
 function getFiltered(){
+  // Baris lolos jika nilainya terpilih ATAU nilainya kosong (jangan sembunyikan data karena field kosong)
   function ok(set,v){return v===''||v===null||v===undefined||set.has(v);}
   return RAW.filter(r=>ok(SEL.bulan,r.bulan)&&ok(SEL.kab,r.kab)&&ok(SEL.kec,r.kec)&&ok(SEL.pk,r.pk)&&ok(SEL.desa,r.desa)&&ok(SEL.kader,r.kader));
 }
