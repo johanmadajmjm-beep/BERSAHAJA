@@ -107,6 +107,7 @@
 
 <div id="toast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1e3554;color:#dde8f8;font-size:12px;font-weight:600;padding:10px 20px;border-radius:10px;border:1px solid var(--border2);opacity:0;transition:.3s;pointer-events:none;z-index:9999"></div>
 
+<script src="swr-cache.js"></script>
 <script>
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzBjyrkhksYbQhv6RxnzHe_6j4QT_bzmeLdWjvwIL9AJnCITyylm3tlVJr9rJHaHm4i3g/exec';
 var TOKEN = localStorage.getItem('bersahaja_token');
@@ -157,27 +158,45 @@ window.addEventListener('DOMContentLoaded', function(){ fetchAll(false); });
 function doLogout(){localStorage.clear();window.location.href='index.html';}
 function refreshData(){fetchAll(true);}
 
-function fetchOne(action){
-  return fetch(GAS_URL+'?action='+action+'&token='+encodeURIComponent(TOKEN)).then(r=>r.json());
-}
+var _fetchActions=['oddp','cg','kader','nakes'];
+var _fetchMappers={oddp:mapODDP,cg:mapCG,kader:mapKN,nakes:mapKN};
+var _fetchDataKey={oddp:'oddp',cg:'cg',kader:'kader',nakes:'nakes'};
 function fetchAll(msg){
   var btn=document.getElementById('refreshBtn');
   if(btn){btn.textContent='⏳';btn.disabled=true;}
-  Promise.all([fetchOne('oddp'),fetchOne('cg'),fetchOne('kader'),fetchOne('nakes')])
-  .then(function(res){
-    if(btn){btn.textContent='🔄 Refresh';btn.disabled=false;}
-    var bad=res.find(d=>!d.success);
-    if(bad){ if(bad.error&&bad.error.indexOf('login')>=0){window.location.href='index.html';return;} showToast('⚠️ '+bad.error); return; }
-    DATA.oddp =(res[0].rows||[]).map(mapODDP);
-    DATA.cg   =(res[1].rows||[]).map(mapCG);
-    DATA.kader=(res[2].rows||[]).map(mapKN);
-    DATA.nakes=(res[3].rows||[]).map(mapKN);
-    document.getElementById('filterbar').style.display='flex';
-    document.getElementById('charts').style.display='block';
-    initFilters(); render();
-    requestAnimationFrame(function(){ resizeAll(); });
-    if(msg!==false)showToast('✅ Data dimuat: ODDP '+DATA.oddp.length+' · CG '+DATA.cg.length+' · Kader '+DATA.kader.length+' · Nakes '+DATA.nakes.length);
-  }).catch(function(e){ if(btn){btn.textContent='🔄 Refresh';btn.disabled=false;} showToast('⚠️ Gagal terhubung: '+e.message); });
+  var state={};
+  _fetchActions.forEach(function(action){ state[action]={got:false}; });
+  var networkSettled=0;
+
+  _fetchActions.forEach(function(action){
+    gasFetchSWR(action, TOKEN, function(d, meta){
+      if(!d.success){
+        if(d.error&&d.error.indexOf('login')>=0){window.location.href='index.html';return;}
+        showToast('⚠️ '+d.error);
+        if(!meta.fromCache){ networkSettled++; if(btn && networkSettled>=_fetchActions.length){btn.textContent='🔄 Refresh';btn.disabled=false;} }
+        return;
+      }
+      DATA[_fetchDataKey[action]] = (d.rows||[]).map(_fetchMappers[action]);
+      state[action].got=true;
+      if(!meta.fromCache) networkSettled++;
+
+      var allGot=_fetchActions.every(function(a){return state[a].got;});
+      if(allGot){
+        document.getElementById('filterbar').style.display='flex';
+        document.getElementById('charts').style.display='block';
+        initFilters(); render();
+        requestAnimationFrame(function(){ resizeAll(); });
+      }
+      if(!meta.fromCache && networkSettled>=_fetchActions.length){
+        if(btn){btn.textContent='🔄 Refresh';btn.disabled=false;}
+        if(msg!==false && allGot)showToast('✅ Data dimuat: ODDP '+DATA.oddp.length+' · CG '+DATA.cg.length+' · Kader '+DATA.kader.length+' · Nakes '+DATA.nakes.length);
+      }
+    }, { onError: function(e){
+      networkSettled++;
+      if(btn && networkSettled>=_fetchActions.length){btn.textContent='🔄 Refresh';btn.disabled=false;}
+      showToast('⚠️ Gagal terhubung: '+e.message);
+    }});
+  });
 }
 
 function mapODDP(r){return{nama:String(r.nama||'').trim(),jk:normJK(r.jk),umur:parseInt(r.umur)||null,kab:String(r.kab||'').trim(),kec:String(r.kec||'').trim(),desa:String(r.desa||'').trim(),pk:String(r.pk||'').trim(),bulan:normBulan(r.bulan),bpjs:yn(r.bpjs),status:String(r.status||'').trim(),diag:normDiag(r.diagnosa),keparahan:normKeparahan(r.keparahan),faskes:yn(r.kunjungan_faskes)};}
