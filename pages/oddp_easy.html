@@ -59,11 +59,6 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
   <div class="fg"><span class="fg-lbl">Timeline</span>
     <div class="ms" id="msTL" data-dim="tl"><button class="ms-btn" id="msBtnTL" type="button">Semua</button>
       <div class="ms-panel" id="msPanelTL" hidden>
-        <div class="tl-tabs">
-          <button class="tl-tab active" id="tabTahun" onclick="setTL('tahun')">Tahun</button>
-          <button class="tl-tab" id="tabKuartal" onclick="setTL('kuartal')">Kuartal</button>
-          <button class="tl-tab" id="tabBulan" onclick="setTL('bulan')">Bulan</button>
-        </div>
         <div class="ms-list" id="tlList"></div>
         <div class="ms-foot"><button class="ms-clear" onclick="tlAll()">✓ Semua</button><button class="ms-clear" onclick="tlClear()">✕ Hapus</button></div>
       </div>
