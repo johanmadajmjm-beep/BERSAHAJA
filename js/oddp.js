@@ -249,7 +249,7 @@ function toggleMobileSidebar(){document.getElementById('sidebar').classList.togg
 
 /* ── TIMELINE ── */
 function setTL(mode){tlMode=mode;['tabTahun','tabKuartal','tabBulan'].forEach(id=>document.getElementById(id).classList.remove('active'));document.getElementById({tahun:'tabTahun',kuartal:'tabKuartal',bulan:'tabBulan'}[mode]).classList.add('active');const items=mode==='tahun'?ALL.tahun:mode==='kuartal'?ALL.kuartal:ALL.bulan;SEL.tl=new Set(items);buildTLList();render();}
-function buildTLList(){const items=tlMode==='tahun'?ALL.tahun:tlMode==='kuartal'?ALL.kuartal:ALL.bulan;document.getElementById('tlList').innerHTML=(items||[]).map(it=>`<button class="fb ${SEL.tl.has(it)?'on':''}" onclick="toggleTL('${safeEnc(it)}',this)">📅 ${getPL(it)}</button>`).join('');}
+function buildTLList(){const items=tlMode==='tahun'?ALL.tahun:tlMode==='kuartal'?ALL.kuartal:ALL.bulan;document.getElementById('tlList').innerHTML=(items||[]).map(it=>`<button class="fb ${SEL.tl.has(it)?'on':''}" onclick="toggleTL('${safeEnc(it)}',this)">${getPL(it)}</button>`).join('');}
 function toggleTL(val,btn){if(SEL.tl.has(val)){if(SEL.tl.size>1){SEL.tl.delete(val);btn.classList.remove('on');}}else{SEL.tl.add(val);btn.classList.add('on');}render();}
 function tlAll(){const items=tlMode==='tahun'?ALL.tahun:tlMode==='kuartal'?ALL.kuartal:ALL.bulan;SEL.tl=new Set(items);document.querySelectorAll('#tlList .fb').forEach(b=>b.classList.add('on'));render();}
 function tlClear(){const items=tlMode==='tahun'?ALL.tahun:tlMode==='kuartal'?ALL.kuartal:ALL.bulan;if(items&&items.length){SEL.tl=new Set([items[items.length-1]]);document.querySelectorAll('#tlList .fb').forEach((b,i)=>b.classList.toggle('on',i===items.length-1));}render();}
