@@ -38,7 +38,7 @@ const CH={};
 Chart.defaults.color='#2C2C2C';Chart.defaults.borderColor='#E0E0E0';
 Chart.defaults.font.family="'Inter',system-ui,sans-serif";Chart.defaults.font.size=10;
 
-let tlMode='tahun';
+let tlMode='bulan';
 let SEL={tl:new Set(),kab:new Set(),kec:new Set(),pk:new Set(),desa:new Set(),nama:new Set()};
 let ALL={};
 let bulanLabel={};
