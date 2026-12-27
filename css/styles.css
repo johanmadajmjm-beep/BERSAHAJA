@@ -79,6 +79,14 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 .tl-item.active::before,.sel-item.active::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
 .tl-item:not(.active)::before,.sel-item:not(.active)::before{content:'';width:6px;height:6px;border-radius:50%;background:#52525B;flex-shrink:0}
 
+.fb-list{display:flex;flex-direction:column;gap:2px;max-height:220px;overflow-y:auto}
+.fb{display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:none;padding:7px 8px;border-radius:7px;font-size:11.5px;color:#A1A1AA;cursor:pointer;font-family:inherit;text-align:left;transition:.15s}
+.fb:hover{background:rgba(255,255,255,.05)}
+.fb .fb-dot{width:6px;height:6px;border-radius:50%;flex:none;background:#52525B!important}
+.fb .fb-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fb.on{color:var(--accent);font-weight:600;background:rgba(245,158,11,.08)}
+.fb.on .fb-dot{background:var(--accent)!important}
+
 /* ===== MAIN CONTENT ===== */
 .main{flex:1;margin-left:var(--sb-w);padding:20px 24px 60px;max-width:1700px}
 .sec-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:16px;overflow:hidden}
