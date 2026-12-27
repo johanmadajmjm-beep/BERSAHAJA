@@ -34,11 +34,20 @@
   allWraps.forEach(wireToggle);
 
   function totalCountFor(dim){
-    // best-effort total item count for a dim, to detect "all selected" under the full-Set convention
-    if(typeof RAW !== 'undefined' && Array.isArray(RAW)){
-      try{ return new Set(RAW.map(r=>r[dim])).size; }catch(e){ return null; }
-    }
+    // best-effort total item count for a dim, to detect "all selected" under the full-Set convention.
+    // Prefer ALL[dim] (ODDP/Caregiver: pre-computed full value list per dim, unaffected by active filters).
     if(typeof ALL !== 'undefined' && ALL[dim]) return ALL[dim].length;
+    // Fallback: derive from RAW. Field names vary: ODDP/Caregiver prefix with "_" (e.g. r._kab),
+    // Kader/Nakes use the bare key (e.g. r.kab). Try "_"+dim first, then dim, pick whichever yields >1 unique value.
+    if(typeof RAW !== 'undefined' && Array.isArray(RAW)){
+      try{
+        const cUnder = new Set(RAW.map(r=>r['_'+dim])).size;
+        const cBare = new Set(RAW.map(r=>r[dim])).size;
+        if(cUnder>1 && cBare<=1) return cUnder;
+        if(cBare>1 && cUnder<=1) return cBare;
+        return Math.max(cUnder,cBare);
+      }catch(e){ return null; }
+    }
     return null;
   }
 
