@@ -174,9 +174,9 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
     try{
       var bar = document.getElementById('filterBar');
       if(!bar) return 0;
-      bar.querySelectorAll('.ms').forEach(function(ms){
-        var dim = ms.getAttribute('data-dim');
-        if(dim && window.SEL && window.SEL[dim] && window.SEL[dim].size > 0) n++;
+      bar.querySelectorAll('.ms-btn').forEach(function(btn){
+        var t = (btn.textContent||'').trim();
+        if(t && t !== 'Semua') n++;
       });
     }catch(e){}
     return n;
@@ -195,11 +195,23 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.classList.toggle('on', open);
   };
-  document.addEventListener('DOMContentLoaded', function(){
+  function initBadgeWatch(){
     var bar = document.getElementById('filterBar');
-    if(bar){ bar.addEventListener('click', function(){ setTimeout(refreshBadge, 80); }); }
+    if(!bar) return;
+    bar.addEventListener('click', function(){ setTimeout(refreshBadge, 120); });
+    try{
+      var obs = new MutationObserver(function(){ refreshBadge(); });
+      bar.querySelectorAll('.ms-btn').forEach(function(btn){
+        obs.observe(btn, {childList:true, characterData:true, subtree:true});
+      });
+    }catch(e){}
     refreshBadge();
-  });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', initBadgeWatch);
+  } else {
+    initBadgeWatch();
+  }
   window._refreshFilterBadge = refreshBadge;
 })();
 </script>
