@@ -205,6 +205,8 @@ tr:hover td{background:rgba(59,130,246,.025)}
 @media(max-width:900px){
   /* Reset all fixed positioning */
   .nav{position:fixed}
+  .nav-link{padding:7px 9px;font-size:11px}
+  .nav-btn{padding:6px 10px}
   .kpi-strip{
     position:relative !important;
     top:auto !important;
@@ -228,8 +230,9 @@ tr:hover td{background:rgba(59,130,246,.025)}
   .sidebar.open{max-height:90vh;overflow-y:auto;padding:12px}
   .layout{
     margin-left:0 !important;
-    padding-top:var(--nav-h) !important;
+    padding-top:0 !important;
   }
+  .kpi-strip{margin-top:var(--nav-h)}
   .main{padding:12px}
   .kpi-grid{grid-template-columns:repeat(2,1fr)}
   /* 5 kartu dalam grid 2 kolom menyisakan 1 kartu sendirian di baris
