@@ -59,7 +59,7 @@
   </div>
   <div class="nav-right">
     <button onclick="refreshData()" id="refreshBtn" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:7px 12px;border-radius:8px;cursor:pointer;background:#FFFFFF;color:#000;border:1.5px solid #000;font-family:inherit">🔄 Refresh</button>
-    <button onclick="doLogout()" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:7px 12px;border-radius:8px;cursor:pointer;background:#FFFFFF;color:#b91c1c;border:1.5px solid #b91c1c;font-family:inherit">🚪 Keluar</button>
+    
   </div>
 </nav>
 
@@ -111,7 +111,6 @@
 <script>
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzBjyrkhksYbQhv6RxnzHe_6j4QT_bzmeLdWjvwIL9AJnCITyylm3tlVJr9rJHaHm4i3g/exec';
 var TOKEN = localStorage.getItem('bersahaja_token');
-if(!TOKEN){ window.location.href='../index.html'; }
 
 var DATA={oddp:[],cg:[],kader:[],nakes:[]}, CH={};
 Chart.defaults.color='#374151';Chart.defaults.borderColor='#E5E7EB';Chart.defaults.font.family="'Inter',system-ui,sans-serif";Chart.defaults.font.size=10;
