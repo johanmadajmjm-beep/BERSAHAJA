@@ -55,6 +55,20 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
   </div>
 
 <div class="main" id="main">
+  <div class="page-head">
+    <div class="page-head-tools">
+      <button type="button" class="tab-tool" id="filterToggleBtn" aria-expanded="false" onclick="toggleFilterBar()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        <span>Filter</span><span class="tab-badge" id="filterBadge" hidden>0</span>
+      </button>
+    </div>
+    <div class="toolbar">
+      <span id="dataBadge" style="display:none"></span>
+      <button onclick="refreshData()" id="refreshBtn" class="tb-btn">🔄 Refresh Data</button>
+      <button id="globalAiBtn" class="tb-btn tb-btn-ai" onclick="generateAllODDPAnalysis()">✨ Generate Analisis AI</button>
+      <button class="tb-btn tb-btn-dl" onclick="downloadPDF()">⬇ Laporan</button>
+    </div>
+  </div>
   <div class="filter-bar" id="filterBar">
   <div class="fg"><span class="fg-lbl">Timeline</span>
     <div class="ms" id="msTL" data-dim="tl"><button class="ms-btn" id="msBtnTL" type="button">Semua</button>
@@ -106,12 +120,6 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
     </div>
   </div>
   </div>
-  <div class="toolbar">
-    <span id="dataBadge" style="display:none"></span>
-    <button onclick="refreshData()" id="refreshBtn" class="tb-btn">🔄 Refresh Data</button>
-    <button id="globalAiBtn" class="tb-btn tb-btn-ai" onclick="generateAllODDPAnalysis()">✨ Generate Analisis AI</button>
-    <button class="tb-btn tb-btn-dl" onclick="downloadPDF()">⬇ Laporan</button>
-  </div>
 
   <div class="sec-wrap">
     <div class="sec-hd" onclick="toggleSec('secGender')"><span class="sec-ttl">Distribusi Jenis Kelamin</span><div class="sec-line"></div><span class="sec-chv open" id="chv-secGender">▼</span></div>
@@ -159,5 +167,41 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
 
 <script src="../js/oddp.js"></script>
 <script src="../js/filter-ms.js"></script>
+<script>
+(function(){
+  function countActiveFilters(){
+    var n = 0;
+    try{
+      var bar = document.getElementById('filterBar');
+      if(!bar) return 0;
+      bar.querySelectorAll('.ms').forEach(function(ms){
+        var dim = ms.getAttribute('data-dim');
+        if(dim && window.SEL && window.SEL[dim] && window.SEL[dim].size > 0) n++;
+      });
+    }catch(e){}
+    return n;
+  }
+  function refreshBadge(){
+    var badge = document.getElementById('filterBadge');
+    if(!badge) return;
+    var n = countActiveFilters();
+    badge.textContent = n;
+    badge.hidden = n === 0;
+  }
+  window.toggleFilterBar = function(){
+    var main = document.getElementById('main');
+    var btn = document.getElementById('filterToggleBtn');
+    var open = main.classList.toggle('filters-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.classList.toggle('on', open);
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    var bar = document.getElementById('filterBar');
+    if(bar){ bar.addEventListener('click', function(){ setTimeout(refreshBadge, 80); }); }
+    refreshBadge();
+  });
+  window._refreshFilterBadge = refreshBadge;
+})();
+</script>
 </body>
 </html>
