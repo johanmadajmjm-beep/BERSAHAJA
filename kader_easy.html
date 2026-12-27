@@ -123,6 +123,7 @@
 
 <div id="toast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1e3554;color:#dde8f8;font-size:12px;font-weight:600;padding:10px 20px;border-radius:10px;border:1px solid var(--border2);opacity:0;transition:.3s;pointer-events:none;z-index:9999"></div>
 
+<script src="swr-cache.js"></script>
 <script>
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzBjyrkhksYbQhv6RxnzHe_6j4QT_bzmeLdWjvwIL9AJnCITyylm3tlVJr9rJHaHm4i3g/exec';
 var TOKEN = localStorage.getItem('bersahaja_token');
@@ -162,8 +163,7 @@ function toggleMobileSidebar(){document.getElementById('sidebar').classList.togg
 function fetchData(msg){
   var btn=document.getElementById('refreshBtn');
   if(btn){btn.textContent='⏳';btn.disabled=true;}
-  fetch(GAS_URL+'?action=kader&token='+encodeURIComponent(TOKEN))
-  .then(r=>r.json()).then(function(d){
+  gasFetchSWR('kader', TOKEN, function(d, meta){
     if(btn){btn.textContent='🔄 Refresh';btn.disabled=false;}
     if(!d.success){ if(d.error&&d.error.indexOf('login')>=0){window.location.href='index.html';return;} showToast('⚠️ '+d.error); return; }
     RAW=(d.rows||[]).map(function(r){return{
@@ -176,8 +176,8 @@ function fetchData(msg){
     };}).filter(r=>r.kader);
     initFilters(); render();
     requestAnimationFrame(function(){ updateHeights(); resizeAll(); });
-    if(msg!==false)showToast('✅ Data Kader dimuat: '+RAW.length+' baris');
-  }).catch(function(e){ if(btn){btn.textContent='🔄 Refresh';btn.disabled=false;} showToast('⚠️ Gagal terhubung: '+e.message); });
+    if(msg!==false && !meta.fromCache)showToast('✅ Data Kader dimuat: '+RAW.length+' baris');
+  }, { onError: function(e){ if(btn){btn.textContent='🔄 Refresh';btn.disabled=false;} showToast('⚠️ Gagal terhubung: '+e.message); } });
 }
 
 function uniq(a){return [...new Set(a)].filter(Boolean).sort();}
