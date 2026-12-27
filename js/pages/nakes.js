@@ -63,7 +63,7 @@ window.BersahajaPages = window.BersahajaPages || {};
       return `
         <div class="filter-dropdown" data-field="${f}">
           <button type="button" class="filter-toggle">
-            ${FIELD_LABELS[f]} <span class="count-badge">${selectedCount}/${options.length}</span>
+            ${FIELD_LABELS[f]}
           </button>
           <div class="filter-panel">
             <div class="filter-panel-actions">
@@ -71,7 +71,7 @@ window.BersahajaPages = window.BersahajaPages || {};
               <button type="button" data-action="none">Kosongkan</button>
             </div>
             ${options.length === 0 ? '<div class="filter-empty">Tidak ada opsi.</div>' : options.map((opt) => {
-              const checked = !selected || selected.has(opt);
+              const checked = !selected || selected.has(BersahajaUtils.norm(opt));
               return `
                 <label class="filter-option">
                   <input type="checkbox" value="${opt}" ${checked ? 'checked' : ''} />
@@ -151,7 +151,7 @@ window.BersahajaPages = window.BersahajaPages || {};
     chart = new Chart(ctx, {
       type: 'bar',
       data: { labels, datasets: [{ label: 'Jumlah Kunjungan', data, backgroundColor: '#dc2626' }] },
-      options: { responsive: true, plugins: { legend: { display: false } } },
+      options: { responsive: true, plugins: { legend: { display: false }, datalabels: { align: 'top', anchor: 'end', color: '#1e293b', font: { size: 11, weight: '600' }, formatter: (v) => v == null ? '' : v } } },
     });
   }
 
