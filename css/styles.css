@@ -242,6 +242,16 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 
 /* ===== TOOLBAR (action buttons, in main content area) ===== */
 .toolbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:16px}
+/* ===== Toolbar gabung + filter toggle (seperti YAI-PB) ===== */
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.page-head-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tab-tool{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:8px 14px;border-radius:var(--r2);cursor:pointer;transition:.15s;border:1.5px solid var(--text);background:#FFFFFF;color:var(--text)}
+.tab-tool:hover,.tab-tool.on{background:var(--accent);border-color:var(--accent);color:#111827}
+.tab-badge{min-width:16px;height:16px;padding:0 4px;border-radius:8px;box-sizing:border-box;background:var(--danger,#dc2626);color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:2px}
+.tab-badge[hidden]{display:none}
+.filter-bar{display:none !important}
+.filters-open .filter-bar{display:flex !important}
+
 .tb-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:8px 14px;border-radius:var(--r2);cursor:pointer;transition:.15s;border:1.5px solid var(--text);background:#FFFFFF;color:var(--text);font-family:inherit}
 .tb-btn:hover{background:var(--surface2)}
 .tb-btn-ai{background:var(--accent);border-color:var(--accent);color:#111827}
