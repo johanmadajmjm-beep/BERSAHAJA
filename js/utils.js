@@ -67,7 +67,7 @@ function groupByMonth(rows) {
 function avg(nums) {
   const valid = nums.filter((n) => typeof n === 'number' && !isNaN(n));
   if (!valid.length) return null;
-  return valid.reduce((a, b) => a + b, 0) / valid.length;
+  return Math.round((valid.reduce((a, b) => a + b, 0) / valid.length) * 10) / 10;
 }
 
 // --- router hash sederhana ---
