@@ -68,7 +68,7 @@
   }
   window.updateMsLabels = updateMsLabels;
 
-  ['toggleDim','toggleF','slAll','slClear','setTL','tlAll','tlClear'].forEach(fnName=>{
+  ['toggleDim','toggleF','toggleTL','slAll','slClear','setTL','tlAll','tlClear'].forEach(fnName=>{
     const orig = window[fnName];
     if(typeof orig !== 'function') return;
     window[fnName] = function(...args){
