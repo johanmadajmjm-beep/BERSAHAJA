@@ -56,52 +56,58 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
 
 <div class="main" id="main">
   <div class="filter-bar" id="filterBar">
-<div class="sb-sec">
-    <div class="sb-head" onclick="toggleSB('sbTL')"><span class="sb-lbl">Timeline</span><span class="sb-chv open" id="chv-sbTL">▼</span></div>
-    <div class="sb-body" id="sbTL">
-      <div class="tl-tabs">
-        <button class="tl-tab active" id="tabTahun" onclick="setTL('tahun')">Tahun</button>
-        <button class="tl-tab" id="tabKuartal" onclick="setTL('kuartal')">Kuartal</button>
-        <button class="tl-tab" id="tabBulan" onclick="setTL('bulan')">Bulan</button>
+  <div class="fg"><span class="fg-lbl">Timeline</span>
+    <div class="ms" id="msTL"><button class="ms-btn" id="msBtnTL" type="button">Semua</button>
+      <div class="ms-panel" id="msPanelTL" hidden>
+        <div class="tl-tabs">
+          <button class="tl-tab active" id="tabTahun" onclick="setTL('tahun')">Tahun</button>
+          <button class="tl-tab" id="tabKuartal" onclick="setTL('kuartal')">Kuartal</button>
+          <button class="tl-tab" id="tabBulan" onclick="setTL('bulan')">Bulan</button>
+        </div>
+        <div class="ms-list" id="tlList"></div>
+        <div class="ms-foot"><button class="ms-clear" onclick="tlAll()">✓ Semua</button><button class="ms-clear" onclick="tlClear()">✕ Hapus</button></div>
       </div>
-      <div class="ctrl-row"><button class="ctrl-btn ca" onclick="tlAll()">✓ Semua</button><button class="ctrl-btn cd" onclick="tlClear()">✕ Hapus</button></div>
-      <div class="tl-list" id="tlList"></div>
     </div>
   </div>
-  <div class="sb-sec">
-    <div class="sb-head" onclick="toggleSB('sbKab')"><span class="sb-lbl">Kabupaten</span><span class="sb-chv open" id="chv-sbKab">▼</span></div>
-    <div class="sb-body" id="sbKab">
-      <div class="ctrl-row"><button class="ctrl-btn ca" onclick="slAll('kab')">✓ Semua</button><button class="ctrl-btn cd" onclick="slClear('kab')">✕ Hapus</button></div>
-      <div class="fb-list" id="kabList"></div>
+  <div class="fg"><span class="fg-lbl">Kabupaten</span>
+    <div class="ms" id="msKab"><button class="ms-btn" id="msBtnKab" type="button">Semua</button>
+      <div class="ms-panel" id="msPanelKab" hidden>
+        <div class="ms-list" id="kabList"></div>
+        <div class="ms-foot"><button class="ms-clear" onclick="slAll('kab')">✓ Semua</button><button class="ms-clear" onclick="slClear('kab')">✕ Hapus</button></div>
+      </div>
     </div>
   </div>
-  <div class="sb-sec">
-    <div class="sb-head" onclick="toggleSB('sbKec')"><span class="sb-lbl">Kecamatan</span><span class="sb-chv open" id="chv-sbKec">▼</span></div>
-    <div class="sb-body" id="sbKec">
-      <div class="ctrl-row"><button class="ctrl-btn ca" onclick="slAll('kec')">✓ Semua</button><button class="ctrl-btn cd" onclick="slClear('kec')">✕ Hapus</button></div>
-      <div class="fb-list" id="kecList"></div>
+  <div class="fg"><span class="fg-lbl">Kecamatan</span>
+    <div class="ms" id="msKec"><button class="ms-btn" id="msBtnKec" type="button">Semua</button>
+      <div class="ms-panel" id="msPanelKec" hidden>
+        <div class="ms-list" id="kecList"></div>
+        <div class="ms-foot"><button class="ms-clear" onclick="slAll('kec')">✓ Semua</button><button class="ms-clear" onclick="slClear('kec')">✕ Hapus</button></div>
+      </div>
     </div>
   </div>
-  <div class="sb-sec">
-    <div class="sb-head" onclick="toggleSB('sbPK')"><span class="sb-lbl">Puskesmas</span><span class="sb-chv open" id="chv-sbPK">▼</span></div>
-    <div class="sb-body" id="sbPK">
-      <div class="ctrl-row"><button class="ctrl-btn ca" onclick="slAll('pk')">✓ Semua</button><button class="ctrl-btn cd" onclick="slClear('pk')">✕ Hapus</button></div>
-      <div class="fb-list" id="pkList"></div>
+  <div class="fg"><span class="fg-lbl">Puskesmas</span>
+    <div class="ms" id="msPK"><button class="ms-btn" id="msBtnPK" type="button">Semua</button>
+      <div class="ms-panel" id="msPanelPK" hidden>
+        <div class="ms-list" id="pkList"></div>
+        <div class="ms-foot"><button class="ms-clear" onclick="slAll('pk')">✓ Semua</button><button class="ms-clear" onclick="slClear('pk')">✕ Hapus</button></div>
+      </div>
     </div>
   </div>
-  <div class="sb-sec">
-    <div class="sb-head" onclick="toggleSB('sbDesa')"><span class="sb-lbl">Desa</span><span class="sb-chv open" id="chv-sbDesa">▼</span></div>
-    <div class="sb-body" id="sbDesa">
-      <div class="ctrl-row"><button class="ctrl-btn ca" onclick="slAll('desa')">✓ Semua</button><button class="ctrl-btn cd" onclick="slClear('desa')">✕ Hapus</button></div>
-      <div class="fb-list" id="desaList"></div>
+  <div class="fg"><span class="fg-lbl">Desa</span>
+    <div class="ms" id="msDesa"><button class="ms-btn" id="msBtnDesa" type="button">Semua</button>
+      <div class="ms-panel" id="msPanelDesa" hidden>
+        <div class="ms-list" id="desaList"></div>
+        <div class="ms-foot"><button class="ms-clear" onclick="slAll('desa')">✓ Semua</button><button class="ms-clear" onclick="slClear('desa')">✕ Hapus</button></div>
+      </div>
     </div>
   </div>
-  <div class="sb-sec">
-    <div class="sb-head" onclick="toggleSB('sbNama')"><span class="sb-lbl">Filter ODDP</span><span class="sb-chv open" id="chv-sbNama">▼</span></div>
-    <div class="sb-body" id="sbNama">
-      <div class="ctrl-row"><button class="ctrl-btn ca" onclick="slAll('nama')">✓ Semua</button><button class="ctrl-btn cd" onclick="slClear('nama')">✕ Hapus</button></div>
-      <input type="text" class="sb-search" id="namaSearch" placeholder="🔍 Cari nama ODDP..." oninput="buildNamaList()">
-      <div class="fb-list" id="namaList"></div>
+  <div class="fg"><span class="fg-lbl">Filter ODDP</span>
+    <div class="ms" id="msNama"><button class="ms-btn" id="msBtnNama" type="button">Semua</button>
+      <div class="ms-panel" id="msPanelNama" hidden>
+        <input type="text" class="ms-search" id="namaSearch" placeholder="Cari nama ODDP…" oninput="buildNamaList()">
+        <div class="ms-list" id="namaList"></div>
+        <div class="ms-foot"><button class="ms-clear" onclick="slAll('nama')">✓ Semua</button><button class="ms-clear" onclick="slClear('nama')">✕ Hapus</button></div>
+      </div>
     </div>
   </div>
   </div>
@@ -157,5 +163,6 @@ var BERSAHAJA_TOKEN = localStorage.getItem('bersahaja_token');
 </div>
 
 <script src="../js/oddp.js"></script>
+<script src="../js/filter-ms.js"></script>
 </body>
 </html>
