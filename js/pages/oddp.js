@@ -10,7 +10,7 @@ window.BersahajaPages = window.BersahajaPages || {};
     { key: 'kom', label: 'Komunikasi' },
   ];
 
-  let charts = [];
+  let charts = []; let detailCharts = [];
   let allRows = [];
   let filter = { kab: null, kec: null, desa: null, pk: null, tahun: null, bulan: null };
   let activeTab = 'statistik';
@@ -167,12 +167,15 @@ window.BersahajaPages = window.BersahajaPages || {};
   }
 
   function renderDetail(rows) {
-    const { norm } = BersahajaUtils;
+    const { norm, normBulan, bulanLabel, avg } = BersahajaUtils;
     const map = new Map();
+    const historyMap = new Map();
     rows.forEach((r) => {
       const key = [norm(r.nama), norm(r.kab), norm(r.kec), norm(r.desa), norm(r.pk)].join('|');
       const existing = map.get(key);
-      if (!existing || BersahajaUtils.normBulan(r.bulan) > BersahajaUtils.normBulan(existing.bulan)) map.set(key, r);
+      if (!existing || normBulan(r.bulan) > normBulan(existing.bulan)) map.set(key, r);
+      if (!historyMap.has(key)) historyMap.set(key, []);
+      historyMap.get(key).push(r);
     });
     const people = Array.from(map.values()).sort((a, b) => norm(a.nama).localeCompare(norm(b.nama)));
 
@@ -205,10 +208,35 @@ window.BersahajaPages = window.BersahajaPages || {};
         ['Kunjungan Faskes', p.kunjungan_faskes], ['Non-farmakologi', p.non_farmakologi],
         ['Rekomendasi', p.rekomendasi], ['Catatan', p.catatan], ['Staf Lapangan', p.co],
       ];
+      const key = [norm(p.nama), norm(p.kab), norm(p.kec), norm(p.desa), norm(p.pk)].join('|');
+      const history = (historyMap.get(key) || []).slice().sort((a, b) => normBulan(a.bulan).localeCompare(normBulan(b.bulan)));
+      const months = history.map((r) => normBulan(r.bulan));
       document.getElementById('oddp-detail').innerHTML = `
         <h3>${p.nama}</h3>
         <dl>${fields.map(([k, v]) => `<dt>${k}</dt><dd>${v == null || v === '' ? '-' : v}</dd>`).join('')}</dl>
+        <div class="chart-grid">
+          ${DOMAINS.map((d) => `
+            <div class="chart-card">
+              <h3>${d.label}</h3>
+              <canvas id="chart-oddp-detail-${d.key}"></canvas>
+            </div>
+          `).join('')}
+        </div>
       `;
+      detailCharts.forEach((c) => c.destroy());
+      detailCharts = [];
+      DOMAINS.forEach((d) => {
+        const data = history.map((r) => (r[d.key] == null || r[d.key] === '' ? null : Number(r[d.key])));
+        const ctx = document.getElementById(`chart-oddp-detail-${d.key}`).getContext('2d');
+        detailCharts.push(new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: months.map(bulanLabel),
+            datasets: [{ label: d.label, data, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)', tension: 0.3, fill: true }],
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 3 } }, plugins: { legend: { display: false }, datalabels: { align: 'top', anchor: 'end', color: '#1e293b', font: { size: 10, weight: '600' }, formatter: (v) => v == null ? '' : v.toFixed(1) } } },
+        }));
+      });
     }
 
     document.getElementById('oddp-list').addEventListener('click', (e) => {
