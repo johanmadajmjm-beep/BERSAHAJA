@@ -417,3 +417,25 @@ table.data-table th {
   color: var(--text-muted);
   padding: 6px 4px;
 }
+
+/* === Layout detail panel: dl kiri, grafik trend kanan (ODDP & Caregiver) === */
+.detail-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.detail-panel h3 {
+  width: 100%;
+  margin: 0;
+}
+
+.detail-panel dl {
+  flex: 0 0 320px;
+}
+
+.detail-panel .chart-grid {
+  flex: 1;
+  min-width: 280px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
