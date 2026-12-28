@@ -418,24 +418,49 @@ table.data-table th {
   padding: 6px 4px;
 }
 
-/* === Layout detail panel: dl kiri, grafik trend kanan (ODDP & Caregiver) === */
-.detail-panel {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.detail-panel h3 {
-  width: 100%;
-  margin: 0;
-}
-
+/* === Layout detail panel: dl di atas, grafik trend collapsible di bawah (ODDP & Caregiver) === */
 .detail-panel dl {
-  flex: 0 0 320px;
+  margin-bottom: 4px;
 }
 
-.detail-panel .chart-grid {
-  flex: 1;
-  min-width: 280px;
+.chart-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 8px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.chart-toggle-btn:hover {
+  border-color: var(--primary);
+}
+
+.chart-collapse {
+  max-height: 0;
+  overflow: hidden;
+}
+
+.chart-collapse.open {
+  max-height: none;
+  overflow: visible;
+  margin-top: 16px;
+}
+
+.chart-collapse .chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 720px) {
+  .chart-collapse .chart-grid {
     grid-template-columns: 1fr;
+  }
 }
