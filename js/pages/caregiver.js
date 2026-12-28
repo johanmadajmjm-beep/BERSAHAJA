@@ -161,7 +161,7 @@ window.BersahajaPages = window.BersahajaPages || {};
           labels: months.map(bulanLabel),
           datasets: [{ label: d.label, data, borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.1)', tension: 0.3, fill: true }],
         },
-        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 3 } }, plugins: { legend: { display: false }, datalabels: { align: 'top', anchor: 'end', color: '#1e293b', font: { size: 10, weight: '600' }, formatter: (v) => v == null ? '' : v.toFixed(1) }, datalabels: { align: 'top', anchor: 'end', color: '#1e293b', font: { size: 10, weight: '600' }, formatter: (v) => v == null ? '' : v.toFixed(1) } } },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 3 } }, plugins: { legend: { display: false }, datalabels: { align: 'top', anchor: 'end', color: '#1e293b', font: { size: 10, weight: '600' }, formatter: (v) => v == null ? '' : v.toFixed(1) } } },
       }));
     });
   }
@@ -174,7 +174,7 @@ window.BersahajaPages = window.BersahajaPages || {};
       const existing = map.get(key);
       if (!existing || String(r.bulan) > String(existing.bulan)) map.set(key, r);
     });
-    const people = Array.from(map.values()).sort((a, b) => a.nama.localeCompare(b.nama));
+    const people = Array.from(map.values()).sort((a, b) => norm(a.nama).localeCompare(norm(b.nama)));
 
     const html = `
       <div class="list-detail">
