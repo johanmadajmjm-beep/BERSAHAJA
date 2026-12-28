@@ -172,7 +172,7 @@ window.BersahajaPages = window.BersahajaPages || {};
     rows.forEach((r) => {
       const key = [norm(r.nama), norm(r.kab), norm(r.kec), norm(r.desa), norm(r.pk)].join('|');
       const existing = map.get(key);
-      if (!existing || String(r.bulan) > String(existing.bulan)) map.set(key, r);
+      if (!existing || BersahajaUtils.normBulan(r.bulan) > BersahajaUtils.normBulan(existing.bulan)) map.set(key, r);
     });
     const people = Array.from(map.values()).sort((a, b) => norm(a.nama).localeCompare(norm(b.nama)));
 
