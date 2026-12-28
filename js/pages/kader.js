@@ -165,7 +165,7 @@ window.BersahajaPages = window.BersahajaPages || {};
       const existing = map.get(key);
       if (!existing || String(r.bulan) > String(existing.bulan)) map.set(key, r);
     });
-    return Array.from(map.values()).sort((a, b) => a[nameField].localeCompare(b[nameField]));
+    return Array.from(map.values()).sort((a, b) => norm(a[nameField]).localeCompare(norm(b[nameField])));
   }
 
   function renderDetail(rows) {
