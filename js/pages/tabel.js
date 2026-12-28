@@ -136,7 +136,7 @@ window.BersahajaPages = window.BersahajaPages || {};
     if (!rows || rows.length === 0) {
       return '<div class="empty-state">Tidak ada data.</div>';
     }
-    const cols = Object.keys(rows[0]);
+    const colSet = new Set(); rows.forEach((r) => Object.keys(r).forEach((k) => colSet.add(k))); const cols = Array.from(colSet);
     return `
       <div class="table-scroll">
         <table class="data-table">
