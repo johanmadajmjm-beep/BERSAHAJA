@@ -214,28 +214,44 @@ window.BersahajaPages = window.BersahajaPages || {};
       document.getElementById('oddp-detail').innerHTML = `
         <h3>${p.nama}</h3>
         <dl>${fields.map(([k, v]) => `<dt>${k}</dt><dd>${v == null || v === '' ? '-' : v}</dd>`).join('')}</dl>
-        <div class="chart-grid">
-          ${DOMAINS.map((d) => `
-            <div class="chart-card">
-              <h3>${d.label}</h3>
-              <canvas id="chart-oddp-detail-${d.key}"></canvas>
-            </div>
-          `).join('')}
+                <button type="button" class="chart-toggle-btn" id="oddp-chart-toggle">📊 Lihat Grafik Trend ▾</button>
+        <div class="chart-collapse" id="oddp-chart-collapse">
+          <div class="chart-grid">
+            ${DOMAINS.map((d) => `
+              <div class="chart-card">
+                <h3>${d.label}</h3>
+                <canvas id="chart-oddp-detail-${d.key}"></canvas>
+              </div>
+            `).join('')}
+          </div>
         </div>
       `;
-      detailCharts.forEach((c) => c.destroy());
-      detailCharts = [];
-      DOMAINS.forEach((d) => {
-        const data = history.map((r) => (r[d.key] == null || r[d.key] === '' ? null : Number(r[d.key])));
-        const ctx = document.getElementById(`chart-oddp-detail-${d.key}`).getContext('2d');
-        detailCharts.push(new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: months.map(bulanLabel),
-            datasets: [{ label: d.label, data, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)', tension: 0.3, fill: true }],
-          },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 3 } }, plugins: { legend: { display: false }, datalabels: { align: 'top', anchor: 'end', color: '#1e293b', font: { size: 10, weight: '600' }, formatter: (v) => v == null ? '' : v.toFixed(1) } } },
-        }));
+      let chartsBuilt = false;
+      function buildDetailCharts() {
+        if (chartsBuilt) return;
+        chartsBuilt = true;
+        detailCharts.forEach((c) => c.destroy());
+        detailCharts = [];
+        DOMAINS.forEach((d) => {
+          const data = history.map((r) => (r[d.key] == null || r[d.key] === '' ? null : Number(r[d.key])));
+          const ctx = document.getElementById(`chart-oddp-detail-${d.key}`).getContext('2d');
+          detailCharts.push(new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels: months.map(bulanLabel),
+              datasets: [{ label: d.label, data, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)', tension: 0.3, fill: true }],
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 3 } }, plugins: { legend: { display: false }, datalabels: { align: 'top', anchor: 'end', color: '#1e293b', font: { size: 10, weight: '600' }, formatter: (v) => v == null ? '' : v.toFixed(1) } } },
+          }));
+        });
+      }
+      const toggleBtn = document.getElementById('oddp-chart-toggle');
+      const collapseEl = document.getElementById('oddp-chart-collapse');
+      toggleBtn.addEventListener('click', () => {
+        const willOpen = !collapseEl.classList.contains('open');
+        collapseEl.classList.toggle('open', willOpen);
+        toggleBtn.textContent = willOpen ? '📊 Sembunyikan Grafik Trend ▴' : '📊 Lihat Grafik Trend ▾';
+        if (willOpen) buildDetailCharts();
       });
     }
 
