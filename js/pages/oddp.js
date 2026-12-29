@@ -71,7 +71,7 @@ window.BersahajaPages = window.BersahajaPages || {};
       return `
         <div class="filter-dropdown" data-field="${f}">
           <button type="button" class="filter-toggle">
-            ${FIELD_LABELS[f]}
+            ${FIELD_LABELS[f]} <span class="filter-count">${selectedCount}/${options.length}</span>
           </button>
           <div class="filter-panel">
             <div class="filter-panel-actions">
@@ -207,6 +207,10 @@ window.BersahajaPages = window.BersahajaPages || {};
       const months = history.map((r) => normBulan(r.bulan));
       document.getElementById('oddp-detail').innerHTML = `
         <h3>${p.nama}</h3>
+        <button type="button" class="chart-toggle-btn" id="oddp-profil-toggle">🧑 Lihat Profil ▾</button>
+        <div class="chart-collapse" id="oddp-profil-collapse">
+          <dl>${fields.map(([k, v]) => `<dt>${k}</dt><dd>${v == null || v === '' ? '-' : v}</dd>`).join('')}</dl>
+        </div>
         <button type="button" class="chart-toggle-btn" id="oddp-trend-toggle">📊 Sembunyikan Grafik Trend ▴</button>
         <div class="chart-collapse open" id="oddp-trend-collapse">
           <div class="chart-grid">
@@ -217,10 +221,6 @@ window.BersahajaPages = window.BersahajaPages || {};
               </div>
             `).join('')}
           </div>
-        </div>
-        <button type="button" class="chart-toggle-btn" id="oddp-profil-toggle">🧑 Lihat Profil ▾</button>
-        <div class="chart-collapse" id="oddp-profil-collapse">
-          <dl>${fields.map(([k, v]) => `<dt>${k}</dt><dd>${v == null || v === '' ? '-' : v}</dd>`).join('')}</dl>
         </div>
       `;
       let chartsBuilt = false;
