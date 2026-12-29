@@ -200,22 +200,15 @@ window.BersahajaPages = window.BersahajaPages || {};
         ['Kabupaten', p.kab], ['Kecamatan', p.kec], ['Desa', p.desa], ['Puskesmas', p.pk],
         ['Bulan data', p.bulan], ['Pendamping', p.pendamping], ['Kader', p.kader],
         ['Diagnosa', p.diagnosa], ['Kekambuhan', p.kekambuhan], ['Keparahan', p.keparahan],
-        ['Status', p.status], ['BPJS', p.bpjs], ['Kode IR', p.kode_ir],
-        ['ADL', p.adl], ['Pengobatan', p.peng], ['Sosial', p.sosial], ['Produktif', p.prod], ['Komunikasi', p.kom],
-        ['Ket. ADL', p.ket_adl], ['Ket. Pengobatan', p.ket_peng], ['Ket. Sosial', p.ket_sosial],
-        ['Ket. Produktif', p.ket_prod], ['Ket. Komunikasi', p.ket_kom],
-        ['Status Kepulihan', p.status_kepulihan], ['Pihak Terlibat', p.pihak_terlibat],
-        ['Kunjungan Faskes', p.kunjungan_faskes], ['Non-farmakologi', p.non_farmakologi],
-        ['Rekomendasi', p.rekomendasi], ['Catatan', p.catatan], ['Staf Lapangan', p.co],
+        ['Status', p.status], ['BPJS', p.bpjs], ['Kode IR', p.kode_ir], ['Staf Lapangan', p.co],
       ];
       const key = [norm(p.nama), norm(p.kab), norm(p.kec), norm(p.desa), norm(p.pk)].join('|');
       const history = (historyMap.get(key) || []).slice().sort((a, b) => normBulan(a.bulan).localeCompare(normBulan(b.bulan)));
       const months = history.map((r) => normBulan(r.bulan));
       document.getElementById('oddp-detail').innerHTML = `
         <h3>${p.nama}</h3>
-        <dl>${fields.map(([k, v]) => `<dt>${k}</dt><dd>${v == null || v === '' ? '-' : v}</dd>`).join('')}</dl>
-                <button type="button" class="chart-toggle-btn" id="oddp-chart-toggle">📊 Lihat Grafik Trend ▾</button>
-        <div class="chart-collapse" id="oddp-chart-collapse">
+        <button type="button" class="chart-toggle-btn" id="oddp-trend-toggle">📊 Sembunyikan Grafik Trend ▴</button>
+        <div class="chart-collapse open" id="oddp-trend-collapse">
           <div class="chart-grid">
             ${DOMAINS.map((d) => `
               <div class="chart-card">
@@ -224,6 +217,10 @@ window.BersahajaPages = window.BersahajaPages || {};
               </div>
             `).join('')}
           </div>
+        </div>
+        <button type="button" class="chart-toggle-btn" id="oddp-profil-toggle">🧑 Lihat Profil ▾</button>
+        <div class="chart-collapse" id="oddp-profil-collapse">
+          <dl>${fields.map(([k, v]) => `<dt>${k}</dt><dd>${v == null || v === '' ? '-' : v}</dd>`).join('')}</dl>
         </div>
       `;
       let chartsBuilt = false;
@@ -245,13 +242,23 @@ window.BersahajaPages = window.BersahajaPages || {};
           }));
         });
       }
-      const toggleBtn = document.getElementById('oddp-chart-toggle');
-      const collapseEl = document.getElementById('oddp-chart-collapse');
-      toggleBtn.addEventListener('click', () => {
-        const willOpen = !collapseEl.classList.contains('open');
-        collapseEl.classList.toggle('open', willOpen);
-        toggleBtn.textContent = willOpen ? '📊 Sembunyikan Grafik Trend ▴' : '📊 Lihat Grafik Trend ▾';
+      const trendToggleBtn = document.getElementById('oddp-trend-toggle');
+      const trendCollapseEl = document.getElementById('oddp-trend-collapse');
+      trendToggleBtn.addEventListener('click', () => {
+        const willOpen = !trendCollapseEl.classList.contains('open');
+        trendCollapseEl.classList.toggle('open', willOpen);
+        trendToggleBtn.textContent = willOpen ? '📊 Sembunyikan Grafik Trend ▴' : '📊 Lihat Grafik Trend ▾';
         if (willOpen) buildDetailCharts();
+      });
+      // Trend terbuka secara default — bangun chart segera (elemen sudah visible/berukuran).
+      buildDetailCharts();
+
+      const profilToggleBtn = document.getElementById('oddp-profil-toggle');
+      const profilCollapseEl = document.getElementById('oddp-profil-collapse');
+      profilToggleBtn.addEventListener('click', () => {
+        const willOpen = !profilCollapseEl.classList.contains('open');
+        profilCollapseEl.classList.toggle('open', willOpen);
+        profilToggleBtn.textContent = willOpen ? '🧑 Sembunyikan Profil ▴' : '🧑 Lihat Profil ▾';
       });
     }
 
