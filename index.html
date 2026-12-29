@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/styles.css?v=8" />
+<link rel="stylesheet" href="css/styles.css?v=9" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 </head>
@@ -29,14 +29,19 @@
   <aside class="sidebar">
     <div class="brand">BERSAHAJA</div>
     <nav>
-      <a href="#/beranda">Beranda</a>
-      <a href="#/oddp">ODDP</a>
-      <a href="#/caregiver">Caregiver</a>
-      <a href="#/kader">Kader</a>
-      <a href="#/nakes">Nakes</a>
-      <a href="#/tabel">Tabel</a>
+      <a href="#/beranda" data-label="Beranda">Beranda</a>
+      <a href="#/oddp" data-label="ODDP">ODDP</a>
+      <a href="#/caregiver" data-label="Caregiver">Caregiver</a>
+      <a href="#/kader" data-label="Kader">Kader</a>
+      <a href="#/nakes" data-label="Nakes">Nakes</a>
+      <a href="#/tabel" data-label="Tabel">Tabel</a>
     </nav>
   </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <header class="topbar">
+    <button class="topbar-menu-btn" id="btn-menu" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <div class="topbar-title" id="topbar-title">Beranda</div>
+  </header>
   <main class="main-content" id="main-content">
     <div class="empty-state">Memuat...</div>
   </main>
