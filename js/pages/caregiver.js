@@ -199,21 +199,15 @@ window.BersahajaPages = window.BersahajaPages || {};
         ['ODDP yang didampingi', p.nama_pendampingan],
         ['Jenis Kelamin', p.jk], ['Umur', p.umur], ['Profesi', p.profesi],
         ['Kabupaten', p.kab], ['Kecamatan', p.kec], ['Desa', p.desa], ['Puskesmas', p.pk],
-        ['Bulan data', p.bulan], ['Kode IR', p.kode_ir], ['Kader', p.kader],
-        ['Fisik', p.fisik], ['Pengetahuan Disabilitas Psikososial & Rehabilitasi', p.ppdprk],
-        ['Pendampingan Pengobatan', p.pp], ['ADL', p.adl], ['Advokasi', p.advokasi],
-        ['Ket. Fisik', p.ket_fisik], ['Ket. PPDPRK', p.ket_ppdprk],
-        ['Ket. Pendampingan Pengobatan', p.ket_pp], ['Ket. ADL', p.ket_adl], ['Ket. Advokasi', p.ket_advokasi],
-        ['Catatan', p.catatan], ['Staf Lapangan', p.co],
+        ['Bulan data', p.bulan], ['Kode IR', p.kode_ir], ['Kader', p.kader], ['Staf Lapangan', p.co],
       ];
       const key = [norm(p.nama), norm(p.kab), norm(p.kec), norm(p.desa), norm(p.pk)].join('|');
       const history = (historyMap.get(key) || []).slice().sort((a, b) => normBulan(a.bulan).localeCompare(normBulan(b.bulan)));
       const months = history.map((r) => normBulan(r.bulan));
       document.getElementById('cg-detail').innerHTML = `
         <h3>${p.nama}</h3>
-        <dl>${fields.map(([k, v]) => `<dt>${k}</dt><dd>${v == null || v === '' ? '-' : v}</dd>`).join('')}</dl>
-                <button type="button" class="chart-toggle-btn" id="cg-chart-toggle">📊 Lihat Grafik Trend ▾</button>
-        <div class="chart-collapse" id="cg-chart-collapse">
+        <button type="button" class="chart-toggle-btn" id="cg-trend-toggle">📊 Sembunyikan Grafik Trend ▴</button>
+        <div class="chart-collapse open" id="cg-trend-collapse">
           <div class="chart-grid">
             ${DOMAINS.map((d) => `
               <div class="chart-card">
@@ -222,6 +216,10 @@ window.BersahajaPages = window.BersahajaPages || {};
               </div>
             `).join('')}
           </div>
+        </div>
+        <button type="button" class="chart-toggle-btn" id="cg-profil-toggle">🧑 Lihat Profil ▾</button>
+        <div class="chart-collapse" id="cg-profil-collapse">
+          <dl>${fields.map(([k, v]) => `<dt>${k}</dt><dd>${v == null || v === '' ? '-' : v}</dd>`).join('')}</dl>
         </div>
       `;
       let chartsBuilt = false;
@@ -243,13 +241,23 @@ window.BersahajaPages = window.BersahajaPages || {};
           }));
         });
       }
-      const toggleBtn = document.getElementById('cg-chart-toggle');
-      const collapseEl = document.getElementById('cg-chart-collapse');
-      toggleBtn.addEventListener('click', () => {
-        const willOpen = !collapseEl.classList.contains('open');
-        collapseEl.classList.toggle('open', willOpen);
-        toggleBtn.textContent = willOpen ? '📊 Sembunyikan Grafik Trend ▴' : '📊 Lihat Grafik Trend ▾';
+      const trendToggleBtn = document.getElementById('cg-trend-toggle');
+      const trendCollapseEl = document.getElementById('cg-trend-collapse');
+      trendToggleBtn.addEventListener('click', () => {
+        const willOpen = !trendCollapseEl.classList.contains('open');
+        trendCollapseEl.classList.toggle('open', willOpen);
+        trendToggleBtn.textContent = willOpen ? '📊 Sembunyikan Grafik Trend ▴' : '📊 Lihat Grafik Trend ▾';
         if (willOpen) buildDetailCharts();
+      });
+      // Trend terbuka secara default — bangun chart segera (elemen sudah visible/berukuran).
+      buildDetailCharts();
+
+      const profilToggleBtn = document.getElementById('cg-profil-toggle');
+      const profilCollapseEl = document.getElementById('cg-profil-collapse');
+      profilToggleBtn.addEventListener('click', () => {
+        const willOpen = !profilCollapseEl.classList.contains('open');
+        profilCollapseEl.classList.toggle('open', willOpen);
+        profilToggleBtn.textContent = willOpen ? '🧑 Sembunyikan Profil ▴' : '🧑 Lihat Profil ▾';
       });
     }
 
