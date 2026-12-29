@@ -390,6 +390,7 @@ table.data-table tbody tr:hover {
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
+  overflow-y: visible;
   gap: 10px;
   margin-bottom: 22px;
   padding-bottom: 4px;
