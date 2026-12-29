@@ -72,7 +72,7 @@ window.BersahajaPages = window.BersahajaPages || {};
       return `
         <div class="filter-dropdown" data-field="${f}">
           <button type="button" class="filter-toggle">
-            ${FIELD_LABELS[f]}
+            ${FIELD_LABELS[f]} <span class="filter-count">${selectedCount}/${options.length}</span>
           </button>
           <div class="filter-panel">
             <div class="filter-panel-actions">
